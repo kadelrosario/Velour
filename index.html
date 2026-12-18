@@ -493,6 +493,97 @@
     .scroller { padding-bottom: 84px; }
     .home-indicator { background: rgba(255,255,255,.9); }
 
+
+    /* ───────────── Article page (opens over the home feed) ───────────── */
+    .article {
+      position: absolute;
+      left: 0; right: 0; top: 0; bottom: 84px;   /* stops at the menu bar */
+      z-index: 35;
+      background: var(--paper);
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+      overscroll-behavior: contain;
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform .42s cubic-bezier(.22,.8,.24,1), visibility 0s linear .42s;
+    }
+    .article::-webkit-scrollbar { display: none; }
+    .article.is-open {
+      transform: none;
+      visibility: visible;
+      transition: transform .42s cubic-bezier(.22,.8,.24,1), visibility 0s;
+    }
+    .article-top {
+      position: sticky; top: 0; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 54px 18px 10px;
+      background: var(--paper);
+    }
+    .article-top button {
+      display: grid; place-items: center;
+      border: 0; padding: 0; background: none; color: var(--ink);
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .article-back { width: 36px; height: 36px; border-radius: 50%; background: #ececec !important; }
+    .article-actions {
+      display: flex; align-items: center;
+      height: 36px; padding: 0 4px;
+      border-radius: 10px; background: #ececec;
+    }
+    .article-actions button { width: 34px; height: 34px; }
+    .article-top svg { width: 18px; height: 18px; display: block; }
+    .article-save .on { display: none; }
+    .article-save[aria-pressed="true"] .on { display: block; }
+    .article-save[aria-pressed="true"] .off { display: none; }
+
+    .article-hero {
+      display: block;
+      width: auto; height: auto;
+      max-width: 74%; max-height: 380px;
+      margin: 14px auto 0;
+      background: #eee;
+    }
+    .article-title {
+      font-family: var(--serif-sc);
+      font-weight: 400;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: .01em;
+      text-align: center;
+      margin: 22px 0 0;
+      padding: 0 28px;
+    }
+    .article-meta, .article-by {
+      font-family: var(--serif-sc);
+      font-size: 12px;
+      letter-spacing: .1em;
+      color: #6f6a64;
+      text-align: center;
+      margin: 10px 0 0;
+    }
+    .article-by { margin-top: 4px; }
+    .article-body { padding: 26px 30px 6px; text-align: center; }
+    .article-body p {
+      font-family: var(--serif);
+      font-size: 15px;
+      line-height: 1.75;
+      color: #3d3935;
+      margin: 0 0 16px;
+    }
+    .article-related { padding: 22px 0 28px; }
+    .article-toast {
+      position: absolute; left: 50%; bottom: 100px; z-index: 36;
+      transform: translate(-50%, 8px);
+      padding: 8px 14px; border-radius: 16px;
+      background: #111; color: #fff;
+      font-family: var(--serif-sc); font-size: 12px; letter-spacing: .08em;
+      opacity: 0; pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .article-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+    .print[data-article] { cursor: pointer; }
+
     /* ───────────── Real phones: drop the frame ───────────── */
     @media (max-width: 500px) {
       body { display: block; background: var(--paper); }
@@ -512,6 +603,9 @@
       .hero .logo { top: calc(env(safe-area-inset-top) + 28px); }
       .tabbar { height: calc(64px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); }
       .scroller { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+      .article { bottom: calc(64px + env(safe-area-inset-bottom)); }
+      .article-top { padding-top: calc(env(safe-area-inset-top) + 12px); }
+      .article-toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
     }
   </style>
 </head>
@@ -569,21 +663,21 @@
         <section>
           <h2 class="section-title">The Latest</h2>
 
-          <a class="feature" href="#">
+          <a class="feature" href="#/article/new-language-of-luxury" data-article="new-language-of-luxury" data-category="Fashion">
             <div class="media"><img src="assets/img/luxury.jpg" alt="" style="object-position: 50% 45%"></div>
             <div class="meta"><span class="tag">Fashion</span><span>8 min read | December 2026</span></div>
             <h3>The New Language of Luxury: Less, But Better</h3>
             <p class="feature-by">By Isabelle Fontaine</p>
           </a>
 
-          <a class="feature" href="#">
+          <a class="feature" href="#/article/effortless-beauty" data-article="effortless-beauty" data-category="Beauty">
             <div class="media"><img src="assets/img/beauty.jpg" alt="" style="object-position: 50% 30%"></div>
             <div class="meta"><span class="tag">Beauty</span><span>5 min read | November 2026</span></div>
             <h3>The Art of Effortless Beauty</h3>
             <p class="feature-by">By Amara Quinn</p>
           </a>
 
-          <a class="feature" href="#">
+          <a class="feature" href="#/article/beyond-the-runway" data-article="beyond-the-runway" data-category="Spotlight">
             <div class="media"><img src="assets/img/runway.jpg" alt="" style="object-position: 50% 40%"></div>
             <div class="meta"><span class="tag">Spotlight</span><span>10 min read | November 2026</span></div>
             <h3>Beyond the Runway: Where Fashion Becomes Art</h3>
@@ -597,10 +691,10 @@
         <section>
           <h2 class="section-title">Living in Style</h2>
           <div class="rail">
-            <a class="mini" href="#"><img src="assets/img/well-curated.jpg" alt=""><div class="body"><p class="when">5 min | Dec 2026</p><h4>A Life Well Curated: The Beauty of Thoughtful Living</h4><p class="by">By Margaux Ellery</p></div></a>
-            <a class="mini" href="#"><img src="assets/img/morning-ritual.jpg" alt=""><div class="body"><p class="when">5 min | Nov 2026</p><h4>The Morning Ritual: Finding Luxury in Everyday Moments</h4><p class="by">By Julien Asher</p></div></a>
-            <a class="mini" href="#"><img src="assets/img/escaping.jpg" alt=""><div class="body"><p class="when">10 min | Nov 2026</p><h4>The Art of Escaping: Destinations That Inspire the Soul</h4><p class="by">By Sienna Vale</p></div></a>
-            <a class="mini" href="#"><img src="assets/img/design-emotion.jpg" alt=""><div class="body"><p class="when">5 min | Sept 2026</p><h4>Where Design Meets Emotion: Creating Spaces That Feel Like Home</h4><p class="by">By Theo Laurent</p></div></a>
+            <a class="mini" href="#/article/a-life-well-curated" data-article="a-life-well-curated" data-category="Living in Style"><img src="assets/img/well-curated.jpg" alt=""><div class="body"><p class="when">5 min | Dec 2026</p><h4>A Life Well Curated: The Beauty of Thoughtful Living</h4><p class="by">By Margaux Ellery</p></div></a>
+            <a class="mini" href="#/article/the-morning-ritual" data-article="the-morning-ritual" data-category="Living in Style"><img src="assets/img/morning-ritual.jpg" alt=""><div class="body"><p class="when">5 min | Nov 2026</p><h4>The Morning Ritual: Finding Luxury in Everyday Moments</h4><p class="by">By Julien Asher</p></div></a>
+            <a class="mini" href="#/article/the-art-of-escaping" data-article="the-art-of-escaping" data-category="Living in Style"><img src="assets/img/escaping.jpg" alt=""><div class="body"><p class="when">10 min | Nov 2026</p><h4>The Art of Escaping: Destinations That Inspire the Soul</h4><p class="by">By Sienna Vale</p></div></a>
+            <a class="mini" href="#/article/where-design-meets-emotion" data-article="where-design-meets-emotion" data-category="Living in Style"><img src="assets/img/design-emotion.jpg" alt=""><div class="body"><p class="when">5 min | Sept 2026</p><h4>Where Design Meets Emotion: Creating Spaces That Feel Like Home</h4><p class="by">By Theo Laurent</p></div></a>
           </div>
           <a class="see-more" href="#">See more</a>
         </section>
@@ -611,10 +705,10 @@
         <section>
           <h2 class="section-title">Fashion</h2>
           <div class="rail">
-            <a class="mini" href="#"><img src="assets/img/edit-details.jpg" alt="" style="object-position: 50% 45%"><div class="body"><p class="when">9 min | Dec 2026</p><h4>The Details That Define an Outfit</h4><p class="by">By Noémie Laurent</p></div></a>
-            <a class="mini" href="#"><img src="assets/img/edit-runway.jpg" alt="" style="object-position: 50% 60%"><div class="body"><p class="when">10 min | Sept 2026</p><h4>The Runway Reimagined: Fashion’s Changing Perspective</h4><p class="by">By Rafael Duarte</p></div></a>
-            <a class="mini" href="#"><img src="assets/img/edit-accessorizing.jpg" alt="" style="object-position: 50% 50%"><div class="body"><p class="when">7 min | Oct 2026</p><h4>The Art of Accessorizing: Pieces That Speak Volumes</h4><p class="by">By Elodie Marchand</p></div></a>
-            <a class="mini" href="#"><img src="assets/img/edit-capsule.jpg" alt="" style="object-position: 50% 25%"><div class="body"><p class="when">5 min | Oct 2026</p><h4>The Capsule Wardrobe: Building a Timeless Collection</h4><p class="by">By Victoria Hale</p></div></a>
+            <a class="mini" href="#/article/details-that-define-an-outfit" data-article="details-that-define-an-outfit" data-category="Fashion"><img src="assets/img/edit-details.jpg" alt="" style="object-position: 50% 45%"><div class="body"><p class="when">9 min | Dec 2026</p><h4>The Details That Define an Outfit</h4><p class="by">By Noémie Laurent</p></div></a>
+            <a class="mini" href="#/article/the-runway-reimagined" data-article="the-runway-reimagined" data-category="Fashion"><img src="assets/img/edit-runway.jpg" alt="" style="object-position: 50% 60%"><div class="body"><p class="when">10 min | Sept 2026</p><h4>The Runway Reimagined: Fashion’s Changing Perspective</h4><p class="by">By Rafael Duarte</p></div></a>
+            <a class="mini" href="#/article/the-art-of-accessorizing" data-article="the-art-of-accessorizing" data-category="Fashion"><img src="assets/img/edit-accessorizing.jpg" alt="" style="object-position: 50% 50%"><div class="body"><p class="when">7 min | Oct 2026</p><h4>The Art of Accessorizing: Pieces That Speak Volumes</h4><p class="by">By Elodie Marchand</p></div></a>
+            <a class="mini" href="#/article/the-capsule-wardrobe" data-article="the-capsule-wardrobe" data-category="Fashion"><img src="assets/img/edit-capsule.jpg" alt="" style="object-position: 50% 25%"><div class="body"><p class="when">5 min | Oct 2026</p><h4>The Capsule Wardrobe: Building a Timeless Collection</h4><p class="by">By Victoria Hale</p></div></a>
           </div>
           <a class="see-more" href="#">See more</a>
         </section>
@@ -623,13 +717,13 @@
 
         <!-- NOIR FEATURE -->
         <section class="noir">
-          <figure class="print"><img src="assets/img/quiet-power.jpg" alt="Portrait of a woman in a wide-brimmed black hat, eyes closed"></figure>
+          <figure class="print" data-article="quiet-power" data-category="Fashion"><img src="assets/img/quiet-power.jpg" alt="Portrait of a woman in a wide-brimmed black hat, eyes closed"></figure>
           <p class="kicker">The Velour Essay</p>
           <h2>Quiet Power</h2>
           <p class="byline">By Céleste Moreau</p>
           <p class="lede">The most memorable presence in the room is rarely the loudest.</p>
           <p class="body">A wide brim, a bare shoulder, a single shade of black. True elegance lives in what is held back: the confidence to let silhouette, shadow and stillness speak for you. This season, we celebrate restraint as the ultimate luxury.</p>
-          <a class="cta" href="#">Read more</a>
+          <a class="cta" href="#/article/quiet-power" data-article="quiet-power" data-category="Fashion">Read more</a>
         </section>
 
         <svg class="divider" viewBox="0 0 320 24" role="separator" aria-hidden="true"><use href="#velour-divider"/></svg>
@@ -638,10 +732,10 @@
         <section>
           <h2 class="section-title">Men’s</h2>
           <div class="rail">
-            <a class="mini" href="#"><img src="assets/img/men-masculinity.jpg" alt="" style="object-position: 50% 45%"><div class="body"><p class="when">8 min | Dec 2026</p><h4>Modern Masculinity: A New Approach to Tailoring</h4><p class="by">By Marco Bellini</p></div></a>
-            <a class="mini" href="#"><img src="assets/img/men-basics.jpg" alt="" style="object-position: 50% 35%"><div class="body"><p class="when">10 min | Nov 2026</p><h4>Beyond Basics: The Essential Men’s Wardrobe</h4><p class="by">By Adrian Cole</p></div></a>
-            <a class="mini" href="#"><img src="assets/img/men-streetwear.jpg" alt="" style="object-position: 50% 30%"><div class="body"><p class="when">7 min | Oct 2026</p><h4>The Streetwear Revolution: Where Luxury Meets Urban Culture</h4><p class="by">By Kai Okafor</p></div></a>
-            <a class="mini" href="#"><img src="assets/img/men-gentleman.jpg" alt="" style="object-position: 50% 25%"><div class="body"><p class="when">5 min | Oct 2026</p><h4>Redefining the Modern Gentleman</h4><p class="by">By Daniel Reyes</p></div></a>
+            <a class="mini" href="#/article/modern-masculinity" data-article="modern-masculinity" data-category="Men's"><img src="assets/img/men-masculinity.jpg" alt="" style="object-position: 50% 45%"><div class="body"><p class="when">8 min | Dec 2026</p><h4>Modern Masculinity: A New Approach to Tailoring</h4><p class="by">By Marco Bellini</p></div></a>
+            <a class="mini" href="#/article/beyond-basics" data-article="beyond-basics" data-category="Men's"><img src="assets/img/men-basics.jpg" alt="" style="object-position: 50% 35%"><div class="body"><p class="when">10 min | Nov 2026</p><h4>Beyond Basics: The Essential Men’s Wardrobe</h4><p class="by">By Adrian Cole</p></div></a>
+            <a class="mini" href="#/article/the-streetwear-revolution" data-article="the-streetwear-revolution" data-category="Men's"><img src="assets/img/men-streetwear.jpg" alt="" style="object-position: 50% 30%"><div class="body"><p class="when">7 min | Oct 2026</p><h4>The Streetwear Revolution: Where Luxury Meets Urban Culture</h4><p class="by">By Kai Okafor</p></div></a>
+            <a class="mini" href="#/article/the-modern-gentleman" data-article="the-modern-gentleman" data-category="Men's"><img src="assets/img/men-gentleman.jpg" alt="" style="object-position: 50% 25%"><div class="body"><p class="when">5 min | Oct 2026</p><h4>Redefining the Modern Gentleman</h4><p class="by">By Daniel Reyes</p></div></a>
           </div>
           <a class="see-more" href="#">See more</a>
         </section>
@@ -652,10 +746,10 @@
         <section>
           <h2 class="section-title">Celebrity</h2>
           <div class="rail">
-            <a class="mini" href="#"><img src="assets/img/celeb-influence.jpg" alt="" style="object-position: 50% 40%"><div class="body"><p class="when">8 min | Dec 2026</p><h4>The Faces of Influence: Icons Shaping a Generation</h4><p class="by">By Jordan Ellis</p></div></a>
-            <a class="mini" href="#"><img src="assets/img/celeb-fame.jpg" alt="" style="object-position: 60% 55%"><div class="body"><p class="when">10 min | Oct 2026</p><h4>Life Beyond Fame: The Untold Stories Behind the Spotlight</h4><p class="by">By Mara Castellano</p></div></a>
-            <a class="mini" href="#"><img src="assets/img/celeb-motion.jpg" alt="" style="object-position: 45% 60%"><div class="body"><p class="when">7 min | Aug 2026</p><h4>Icons in Motion: The Evolution of Celebrity Style</h4><p class="by">By Sofia Laine</p></div></a>
-            <a class="mini" href="#"><img src="assets/img/celeb-reinvention.jpg" alt="" style="object-position: 50% 35%"><div class="body"><p class="when">5 min | Jul 2026</p><h4>The Art of Reinvention: Redefining Fame Through Change</h4><p class="by">By Lena Arden</p></div></a>
+            <a class="mini" href="#/article/faces-of-influence" data-article="faces-of-influence" data-category="Celebrity"><img src="assets/img/celeb-influence.jpg" alt="" style="object-position: 50% 40%"><div class="body"><p class="when">8 min | Dec 2026</p><h4>The Faces of Influence: Icons Shaping a Generation</h4><p class="by">By Jordan Ellis</p></div></a>
+            <a class="mini" href="#/article/life-beyond-fame" data-article="life-beyond-fame" data-category="Celebrity"><img src="assets/img/celeb-fame.jpg" alt="" style="object-position: 60% 55%"><div class="body"><p class="when">10 min | Oct 2026</p><h4>Life Beyond Fame: The Untold Stories Behind the Spotlight</h4><p class="by">By Mara Castellano</p></div></a>
+            <a class="mini" href="#/article/icons-in-motion" data-article="icons-in-motion" data-category="Celebrity"><img src="assets/img/celeb-motion.jpg" alt="" style="object-position: 45% 60%"><div class="body"><p class="when">7 min | Aug 2026</p><h4>Icons in Motion: The Evolution of Celebrity Style</h4><p class="by">By Sofia Laine</p></div></a>
+            <a class="mini" href="#/article/the-art-of-reinvention" data-article="the-art-of-reinvention" data-category="Celebrity"><img src="assets/img/celeb-reinvention.jpg" alt="" style="object-position: 50% 35%"><div class="body"><p class="when">5 min | Jul 2026</p><h4>The Art of Reinvention: Redefining Fame Through Change</h4><p class="by">By Lena Arden</p></div></a>
           </div>
           <a class="see-more" href="#">See more</a>
         </section>
@@ -664,15 +758,43 @@
 
         <!-- SMALL HABITS (same layout as Quiet Power) -->
         <section class="noir">
-          <figure class="print"><img src="assets/img/small-habits.jpg" alt="A pink mug tipped over, spilled milk spelling out Doing My Best in cereal letters" style="object-position: 50% 60%"></figure>
+          <figure class="print" data-article="why-small-habits-stick" data-category="Wellness"><img src="assets/img/small-habits.jpg" alt="A pink mug tipped over, spilled milk spelling out Doing My Best in cereal letters" style="object-position: 50% 60%"></figure>
           <p class="kicker">Why Small Habits Stick</p>
           <h2>Why Most Habits Fail Early</h2>
           <p class="byline">By Naomi Sterling</p>
           <p class="body">Most new habits do not fail in month six. They fail in the first two weeks, when the effort is high and the reward is still far away. A habit that asks for thirty minutes a day competes with every other demand on the same evening.</p>
           <p class="body">The answer is not more willpower. It is a smaller first step that is hard to skip.</p>
-          <a class="cta" href="#">Read more</a>
+          <a class="cta" href="#/article/why-small-habits-stick" data-article="why-small-habits-stick" data-category="Wellness">Read more</a>
         </section>
       </main>
+
+      <!-- ARTICLE PAGE: filled in from assets/js/articles.js -->
+      <article class="article" id="article" aria-hidden="true">
+        <div class="article-top">
+          <button class="article-back" type="button" aria-label="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>
+          </button>
+          <div class="article-actions">
+            <button class="article-save" type="button" aria-label="Save article" aria-pressed="false">
+              <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3.8h10v16.6l-5-4-5 4Z"/></svg>
+              <svg class="on" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10a.8.8 0 0 1 .8.8V21l-5.8-4.6L6.2 21V3.8A.8.8 0 0 1 7 3Z"/></svg>
+            </button>
+            <button class="article-share" type="button" aria-label="Share article">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14V3.5M8 7l4-3.8L16 7"/><path d="M8.5 10.5H6.5v10h11v-10h-2"/></svg>
+            </button>
+          </div>
+        </div>
+        <img class="article-hero" alt="">
+        <h1 class="article-title"></h1>
+        <p class="article-meta"></p>
+        <p class="article-by"></p>
+        <div class="article-body"></div>
+        <section class="article-related">
+          <h2 class="section-title">Related</h2>
+          <div class="rail"></div>
+        </section>
+      </article>
+      <div class="article-toast" role="status" aria-live="polite"></div>
 
       <nav class="tabbar" aria-label="Main menu">
         <a href="#" class="is-active" aria-label="Home" aria-current="page">
@@ -693,6 +815,7 @@
     </div>
   </div>
 
+  <script src="assets/js/articles.js"></script>
   <script>
     // Bottom menu: tapping a tab moves the white highlight to it
     document.querySelectorAll('.tabbar a').forEach(function (tab, _, all) {
@@ -803,6 +926,132 @@
       // Don't treat a drag as a click on a card
       rail.addEventListener('click', (e) => { if (moved > 4) e.preventDefault(); }, true);
     });
+
+    // ───────────── Article page ─────────────
+    // Cards link to #/article/<id>; the hash decides which article is open,
+    // so the phone's back gesture and shared links both work.
+    (function () {
+      const list = window.VELOUR_ARTICLES || [];
+      const byId = {};
+      list.forEach((a) => { byId[a.id] = a; });
+
+      const page = document.getElementById('article');
+      const hero = page.querySelector('.article-hero');
+      const title = page.querySelector('.article-title');
+      const meta = page.querySelector('.article-meta');
+      const by = page.querySelector('.article-by');
+      const body = page.querySelector('.article-body');
+      const rail = page.querySelector('.article-related .rail');
+      const save = page.querySelector('.article-save');
+      const share = page.querySelector('.article-share');
+      const toast = document.querySelector('.article-toast');
+      const SHORT = { January: 'Jan', February: 'Feb', March: 'Mar', April: 'Apr', May: 'May', June: 'Jun',
+        July: 'Jul', August: 'Aug', September: 'Sept', October: 'Oct', November: 'Nov', December: 'Dec' };
+      let depth = 0, current = null;
+
+      const saved = () => { try { return JSON.parse(localStorage.getItem('velour-saved') || '[]'); } catch (e) { return []; } };
+      const setSaved = (ids) => { try { localStorage.setItem('velour-saved', JSON.stringify(ids)); } catch (e) {} };
+
+      function related(a) {
+        const same = list.filter((x) => x.id !== a.id && x.category === a.category);
+        const rest = list.filter((x) => x.id !== a.id && x.category !== a.category);
+        return same.concat(rest).slice(0, 4);
+      }
+
+      function card(a) {
+        const el = document.createElement('a');
+        el.className = 'mini';
+        el.href = '#/article/' + a.id;
+        el.dataset.article = a.id;
+        el.dataset.category = a.category;
+        const img = document.createElement('img');
+        img.src = a.image; img.alt = '';
+        const b = document.createElement('div'); b.className = 'body';
+        const w = document.createElement('p'); w.className = 'when';
+        const [m, y] = a.date.split(' ');
+        w.textContent = a.read + ' | ' + (SHORT[m] || m) + ' ' + y;
+        const h = document.createElement('h4'); h.textContent = a.title;
+        const p = document.createElement('p'); p.className = 'by'; p.textContent = 'By ' + a.author;
+        b.append(w, h, p); el.append(img, b);
+        return el;
+      }
+
+      function fill(a) {
+        current = a;
+        hero.src = a.image;
+        hero.alt = a.title;
+        title.textContent = a.title;
+        meta.textContent = a.category + ' | ' + a.date;
+        by.textContent = 'By ' + a.author;
+        body.replaceChildren(...a.body.map((t) => { const p = document.createElement('p'); p.textContent = t; return p; }));
+        rail.replaceChildren(...related(a).map(card));
+        rail.scrollLeft = 0;
+        save.setAttribute('aria-pressed', saved().includes(a.id) ? 'true' : 'false');
+        page.scrollTop = 0;
+        document.title = a.title + ' — Velour';
+      }
+
+      function route() {
+        const m = location.hash.match(/^#\/article\/([\w-]+)/);
+        const a = m && byId[m[1]];
+        if (a) {
+          fill(a);
+          page.classList.add('is-open');
+          page.setAttribute('aria-hidden', 'false');
+        } else {
+          page.classList.remove('is-open');
+          page.setAttribute('aria-hidden', 'true');
+          document.title = 'Velour — Mobile Prototype';
+          depth = 0;
+        }
+      }
+
+      function goHome() {
+        if (depth > 0) { history.go(-depth); depth = 0; return; }
+        history.replaceState(null, '', location.pathname + location.search);
+        route();
+      }
+
+      window.addEventListener('hashchange', () => { if (/^#\/article\//.test(location.hash)) depth++; route(); });
+      page.querySelector('.article-back').addEventListener('click', () => {
+        if (depth > 0) { depth--; history.back(); }
+        else { history.replaceState(null, '', location.pathname + location.search); route(); }
+      });
+
+      // The essay photos open their article too
+      document.querySelectorAll('.print[data-article]').forEach((f) =>
+        f.addEventListener('click', () => { location.hash = '#/article/' + f.dataset.article; }));
+
+      // Tapping Home in the menu bar closes the article
+      const homeTab = document.querySelector('.tabbar a[aria-label="Home"]');
+      if (homeTab) homeTab.addEventListener('click', () => { if (page.classList.contains('is-open')) goHome(); });
+
+      save.addEventListener('click', () => {
+        if (!current) return;
+        let ids = saved();
+        const on = !ids.includes(current.id);
+        ids = on ? ids.concat(current.id) : ids.filter((x) => x !== current.id);
+        setSaved(ids);
+        save.setAttribute('aria-pressed', on ? 'true' : 'false');
+        flash(on ? 'Saved' : 'Removed from saved');
+      });
+
+      let tt;
+      function flash(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-on');
+        clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('is-on'), 1600);
+      }
+
+      share.addEventListener('click', async () => {
+        if (!current) return;
+        const url = location.href;
+        if (navigator.share) { try { await navigator.share({ title: current.title, url }); } catch (e) {} return; }
+        try { await navigator.clipboard.writeText(url); flash('Link copied'); } catch (e) { flash(url); }
+      });
+
+      route();
+    })();
   </script>
 </body>
 </html>
