@@ -727,7 +727,7 @@
       padding: 0 22px;
       margin: 0;
     }
-    #results, #history, #category { padding-top: 54px; }
+    #results, #history, #category, #register { padding-top: 54px; }
     .page-back {
       position: sticky; top: 54px; z-index: 3;   /* stays put while the page scrolls */
       display: grid; place-items: center;
@@ -851,6 +851,25 @@
     }
     .login-social svg { width: 20px; height: 20px; flex: none; }
 
+    /* ───────────── Sign up page (from "Register here") ───────────── */
+    .birth-row { display: flex; gap: 10px; }
+    .login-form .birth-row input { width: 44px; padding: 0; text-align: center; font-size: 14px; }
+    .login-form .birth-row input.yyyy { width: 56px; }
+    .login-form input::placeholder { color: #9a958f; font-family: var(--serif-sc); font-size: 12px; letter-spacing: .04em; }
+    #register .login-or { margin-top: 30px; }
+    #register .login-social { margin-bottom: 14px; }
+
+    /* Registration successful (black, like the search screen) */
+    #registered { background: #000; color: #fff; text-align: center; padding: 96px 26px 32px; }
+    #registered img { width: 220px; height: auto; display: block; margin: 0 auto; }
+    #registered h1 { font-size: 24px; padding: 0; margin: 50px 0 0; }
+    #registered p {
+      margin: 40px 0 0;
+      font-family: var(--serif-sc);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
     /* Logged-out screen for Saved and History */
     .gate { padding: 110px 30px 0; text-align: center; }
     .gate p {
@@ -917,7 +936,8 @@
       .article { bottom: calc(64px + env(safe-area-inset-bottom)); }
       .search { bottom: calc(64px + env(safe-area-inset-bottom)); padding-top: calc(env(safe-area-inset-top) + 16px); }
       .page { bottom: calc(64px + env(safe-area-inset-bottom)); padding-top: calc(env(safe-area-inset-top) + 24px); }
-      #results, #history, #category { padding-top: calc(env(safe-area-inset-top) + 12px); }
+      #results, #history, #category, #register { padding-top: calc(env(safe-area-inset-top) + 12px); }
+      #registered { padding-top: calc(env(safe-area-inset-top) + 70px); }
       .page-back { top: calc(env(safe-area-inset-top) + 12px); }
       .article-top { padding-top: calc(env(safe-area-inset-top) + 12px); }
       .article-toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
@@ -1207,6 +1227,55 @@
         </button>
       </section>
 
+      <!-- SIGN UP PAGE ("Register here" on the login page) -->
+      <section class="page" id="register" aria-hidden="true">
+        <button class="page-back" type="button" aria-label="Back to login">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>
+        </button>
+        <h1>Sign up</h1>
+        <form class="login-form register-form" action="#" novalidate>
+          <label for="reg-first">First Name</label>
+          <input id="reg-first" type="text" autocomplete="given-name" aria-describedby="reg-first-error">
+          <p class="login-error" id="reg-first-error" role="alert"></p>
+          <label for="reg-last">Last Name</label>
+          <input id="reg-last" type="text" autocomplete="family-name" aria-describedby="reg-last-error">
+          <p class="login-error" id="reg-last-error" role="alert"></p>
+          <label for="reg-mm">Birthdate</label>
+          <div class="birth-row" role="group" aria-label="Birthdate">
+            <input id="reg-mm" type="text" inputmode="numeric" maxlength="2" placeholder="MM" autocomplete="bday-month" aria-label="Month" aria-describedby="reg-birth-error">
+            <input id="reg-dd" type="text" inputmode="numeric" maxlength="2" placeholder="DD" autocomplete="bday-day" aria-label="Day" aria-describedby="reg-birth-error">
+            <input id="reg-yyyy" class="yyyy" type="text" inputmode="numeric" maxlength="4" placeholder="YYYY" autocomplete="bday-year" aria-label="Year" aria-describedby="reg-birth-error">
+          </div>
+          <p class="login-error" id="reg-birth-error" role="alert"></p>
+          <label for="reg-email">Email Address</label>
+          <input id="reg-email" type="email" autocomplete="email" aria-describedby="reg-email-error">
+          <p class="login-error" id="reg-email-error" role="alert"></p>
+          <label for="reg-pass">Password</label>
+          <input id="reg-pass" type="password" autocomplete="new-password" aria-describedby="reg-pass-error">
+          <p class="login-error" id="reg-pass-error" role="alert"></p>
+          <label for="reg-pass2">Verify Password</label>
+          <input id="reg-pass2" type="password" autocomplete="new-password" aria-describedby="reg-pass2-error">
+          <p class="login-error" id="reg-pass2-error" role="alert"></p>
+          <button class="login-submit" type="submit">Sign up</button>
+        </form>
+        <p class="login-or">or</p>
+        <button class="login-social" type="button" data-provider="Google">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.2 10.3v3.6h5c-.2 1.3-1.6 3.8-5 3.8-3 0-5.5-2.5-5.5-5.6S9.2 6.5 12.2 6.5c1.7 0 2.9.7 3.5 1.4l2.4-2.3C16.6 4.1 14.6 3.2 12.2 3.2 7.3 3.2 3.4 7.2 3.4 12s3.9 8.8 8.8 8.8c5.1 0 8.4-3.6 8.4-8.6 0-.6-.1-1-.2-1.5h-8.2Z"/></svg>
+          Connect with Google
+        </button>
+        <button class="login-social" type="button" data-provider="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/></svg>
+          Connect with Facebook
+        </button>
+      </section>
+
+      <!-- REGISTRATION SUCCESSFUL -->
+      <section class="page" id="registered" aria-hidden="true">
+        <img src="assets/img/velour-logo-white.png" alt="Velour">
+        <h1>Registration successful</h1>
+        <p>Thank you for registering! We’ve sent a verification link to your email address. Please check your inbox and click the verification link to activate your account. Don’t forget to check your spam folder if you can’t find it.</p>
+      </section>
+
       <!-- CATEGORY PAGE ("See more": every card in one category) -->
       <section class="page" id="category" aria-hidden="true">
         <button class="page-back" type="button" aria-label="Back">
@@ -1436,7 +1505,9 @@
       const historyPage = document.getElementById('history');
       const categoryPage = document.getElementById('category');
       const loginPage = document.getElementById('login');
-      const views = { search: search, saved: savedPage, results: resultsPage, history: historyPage, category: categoryPage, login: loginPage };
+      const registerPage = document.getElementById('register');
+      const registeredPage = document.getElementById('registered');
+      const views = { search: search, saved: savedPage, results: resultsPage, history: historyPage, category: categoryPage, login: loginPage, register: registerPage, registered: registeredPage };
       const tabs = [...document.querySelectorAll('.tabbar a')];
       const tab = (name) => tabs.find((t) => t.getAttribute('aria-label') === name);
       function setTab(t) {
@@ -1452,6 +1523,8 @@
         if (h === '#/search') return { view: 'search' };
         if (h === '#/saved') return { view: 'saved' };
         if (h === '#/history') return { view: 'history' };
+        if (h === '#/register') return { view: 'register' };
+        if (h === '#/registered') return { view: 'registered' };
         if (h.indexOf('#/login') === 0) return { view: 'login', params: new URLSearchParams(h.split('?')[1] || '') };
         const c = h.match(/^#\/category\/(.+)$/);
         if (c) return { view: 'category', cat: decodeURIComponent(c[1]) };
@@ -1605,17 +1678,17 @@
         } else {
           page.classList.remove('is-open');
           page.setAttribute('aria-hidden', 'true');
-          document.title = { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'History', login: 'Login', category: categoryPage.querySelector('h1').textContent }[base]
-            ? { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'History', login: 'Login', category: categoryPage.querySelector('h1').textContent }[base] + ' — Velour'
+          document.title = { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'History', login: 'Login', register: 'Sign up', registered: 'Registration successful', category: categoryPage.querySelector('h1').textContent }[base]
+            ? { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'History', login: 'Login', register: 'Sign up', registered: 'Registration successful', category: categoryPage.querySelector('h1').textContent }[base] + ' — Velour'
             : 'Velour — Mobile Prototype';
         }
 
         // Black search screen: flip the menu bar to white
-        screen.classList.toggle('is-search', base === 'search' && !r.article);
+        screen.classList.toggle('is-search', (base === 'search' || base === 'registered') && !r.article);
 
         if (base === 'search' || base === 'results' || base === 'history') setTab(tab('Discover'));
         else if (base === 'saved') setTab(tab('Saved'));
-        else if (base === 'login') setTab(tab('Profile'));
+        else if (base === 'login' || base === 'register' || base === 'registered') setTab(tab('Profile'));
         else if (!tab('Profile').classList.contains('is-active')) setTab(tab('Home'));
 
         if (base === 'home' && !r.article) depth = 0;
@@ -1679,8 +1752,60 @@
       // Google / Facebook buttons are visual only for now: tapping them does nothing
       loginPage.querySelector('.login-register-link').addEventListener('click', (e) => {
         e.preventDefault();
-        flash('Registration page coming soon');
+        go('#/register');
       });
+
+      // Sign up page (prototype): checks the form, then shows the success screen.
+      // Nothing is sent anywhere and nothing typed here is stored.
+      registerPage.querySelector('.page-back').addEventListener('click', () => {
+        if (depth > 0) { depth--; history.back(); }
+        else { history.replaceState(null, '', '#/login'); route(); }
+      });
+      const regForm = registerPage.querySelector('.register-form');
+      const rf = (id) => regForm.querySelector('#reg-' + id);
+      const birth = [rf('mm'), rf('dd'), rf('yyyy')];
+      regForm.querySelectorAll('input').forEach((i) => i.addEventListener('input', () => {
+        if (i.inputMode === 'numeric') i.value = i.value.replace(/\D/g, '');
+        if (birth.includes(i)) { birthError(''); if (i.value.length === i.maxLength && i !== birth[2]) birth[birth.indexOf(i) + 1].focus(); }
+        else fieldError(i, '');
+      }));
+      function birthError(msg) {
+        document.getElementById('reg-birth-error').textContent = msg;
+        birth.forEach((i) => i.setAttribute('aria-invalid', msg ? 'true' : 'false'));
+      }
+      function birthMsg() {
+        const [m, d, y] = birth.map((i) => i.value.trim());
+        if (!m || !d || !y) return 'Please enter your full birthdate.';
+        const mm = +m, dd = +d, yy = +y, now = new Date();
+        const dt = new Date(yy, mm - 1, dd);
+        if (y.length !== 4 || dt.getMonth() !== mm - 1 || dt.getDate() !== dd || yy < 1900 || dt > now) return 'Please enter a valid birthdate.';
+        return '';
+      }
+      regForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = rf('email').value.trim();
+        const checks = [
+          [rf('first'), rf('first').value.trim() ? '' : 'Please enter your first name.'],
+          [rf('last'), rf('last').value.trim() ? '' : 'Please enter your last name.'],
+          ['birth', birthMsg()],
+          [rf('email'), !email ? 'Please enter your email address.'
+            : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? 'Please enter a valid email address.' : ''],
+          [rf('pass'), !rf('pass').value ? 'Please enter a password.'
+            : rf('pass').value.length < 8 ? 'Password must be at least 8 characters.' : ''],
+          [rf('pass2'), !rf('pass2').value ? 'Please verify your password.'
+            : rf('pass2').value !== rf('pass').value ? 'Passwords do not match.' : ''],
+        ];
+        let first = null;
+        checks.forEach(([el, msg]) => {
+          if (el === 'birth') birthError(msg); else fieldError(el, msg);
+          if (msg && !first) first = el === 'birth' ? birth.find((i) => !i.value) || birth[0] : el;
+        });
+        if (first) return first.focus();
+        regForm.reset();
+        history.replaceState(null, '', '#/registered');
+        route();
+      });
+      // Google / Facebook on the sign up page are visual only too
 
       // Menu bar
       tabs.forEach((t) => t.addEventListener('click', () => {
