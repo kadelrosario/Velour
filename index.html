@@ -318,91 +318,73 @@
     }
 
 
-    /* ───────────── Noir feature (fades white → black → white) ───────────── */
+    /* ───────────── Quiet Power feature (white page, framed portrait) ───────────── */
     .noir {
-      --fade: 110px;
-      margin-top: 0;
-      padding: calc(var(--fade) + 8px) 30px calc(var(--fade) + 16px);
+      padding: 36px 30px 44px;
       text-align: center;
-      color: #fff;
-      /* eased fade: lots of in-between greys so it spreads softly */
-      background: linear-gradient(to bottom,
-        #fff 0,
-        #f2f2f2 calc(var(--fade) * .12),
-        #d6d6d6 calc(var(--fade) * .25),
-        #a8a8a8 calc(var(--fade) * .40),
-        #6e6e6e calc(var(--fade) * .55),
-        #383838 calc(var(--fade) * .70),
-        #121212 calc(var(--fade) * .85),
-        #000 var(--fade),
-        #000 calc(100% - var(--fade)),
-        #121212 calc(100% - var(--fade) * .85),
-        #383838 calc(100% - var(--fade) * .70),
-        #6e6e6e calc(100% - var(--fade) * .55),
-        #a8a8a8 calc(100% - var(--fade) * .40),
-        #d6d6d6 calc(100% - var(--fade) * .25),
-        #f2f2f2 calc(100% - var(--fade) * .12),
-        #fff 100%);
+      color: var(--ink);
     }
     .noir img {
       display: block;
-      width: 100%;
-      max-width: 340px;
+      width: 78%;
+      max-width: 300px;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
       margin: 0 auto;
-      /* soften the photo's edges into the black */
-      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 62%, transparent 100%);
-              mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 62%, transparent 100%);
+      background: #000;
+      border-radius: 24px;
+      box-shadow: 0 6px 14px rgba(0,0,0,.22);
     }
     .noir .kicker {
       font-family: var(--serif-sc);
       font-size: 11px;
       letter-spacing: .22em;
-      color: #9b958d;
-      margin-top: 8px;
+      color: #6f6a64;
+      margin-top: 22px;
     }
     .noir h2 {
       font-family: var(--serif-sc);
       font-weight: 400;
       font-size: 32px;
       letter-spacing: .02em;
-      margin: 10px 0 8px;
+      margin: 8px 0 8px;
     }
     .noir .byline {
       font-family: var(--serif-sc);
       font-size: 11px;
       letter-spacing: .14em;
-      color: #9b958d;
-      margin-bottom: 20px;
+      color: #6f6a64;
+      margin-bottom: 18px;
     }
     .noir p.lede {
       font-family: var(--serif);
       font-style: italic;
       font-size: 17px;
       line-height: 1.55;
-      color: #f1ede7;
+      color: var(--ink);
       margin-bottom: 14px;
     }
     .noir p.body {
       font-family: var(--serif);
       font-size: 15px;
       line-height: 1.75;
-      color: #cfcac3;
+      color: #3d3935;
     }
     .noir .cta {
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      margin-top: 28px;
+      margin-top: 26px;
       font-family: var(--serif-sc);
       font-size: 12px;
       letter-spacing: .14em;
-      color: #fff;
+      color: var(--ink);
       text-decoration: none;
     }
     .noir .cta::before, .noir .cta::after {
       content: "";
       width: 28px; height: 1px;
-      background: rgba(255,255,255,.5);
+      background: #999;
     }
 
     footer {
