@@ -215,7 +215,7 @@
     /* Living in style / The Edit — horizontal rails */
     .rail {
       display: flex;
-      gap: 16px;
+      gap: 12px;
       overflow-x: auto;
       padding: 2px 16px 14px 18px;
       scroll-snap-type: x mandatory;
@@ -234,7 +234,7 @@
     }
 
     .mini {
-      flex: 0 0 200px;
+      flex: 0 0 calc((100% - 24px) / 2.3);  /* 2 full cards + the 3rd peeking */
       scroll-snap-align: start;
       background: #fff;
       border-radius: 10px;
@@ -246,14 +246,15 @@
     }
     .mini img {
       width: 100%;
-      height: 250px;
+      height: auto;
+      aspect-ratio: 4 / 5;
       object-fit: cover;
       display: block;
     }
-    .mini .body { padding: 12px 12px 14px; min-height: 100px; }
+    .mini .body { padding: 10px 10px 12px; min-height: 96px; }
     .mini .when {
       font-family: var(--serif-sc);
-      font-size: 11px;
+      font-size: 10px;
       color: var(--muted);
       letter-spacing: .03em;
       margin-bottom: 4px;
@@ -261,10 +262,10 @@
     .mini h4 {
       font-family: var(--serif-sc);
       font-weight: 400;
-      font-size: 14.5px;
+      font-size: 12.5px;
       line-height: 1.3;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 5;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -456,7 +457,7 @@
         rail.classList.remove('is-dragging');
         rail.scrollLeft = before;
         const card = rail.querySelector('.mini');
-        const step = card.offsetWidth + 16;
+        const step = card.offsetWidth + 12;
         rail.scrollTo({ left: Math.round(before / step) * step, behavior: 'smooth' });
       });
 
