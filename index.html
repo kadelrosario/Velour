@@ -288,6 +288,87 @@
       background: #999;
     }
 
+
+    /* ───────────── Noir feature (fades white → black → white) ───────────── */
+    .noir {
+      --fade: 110px;
+      margin-top: 0;
+      padding: calc(var(--fade) + 8px) 30px calc(var(--fade) + 16px);
+      text-align: center;
+      color: #fff;
+      /* eased fade: lots of in-between greys so it spreads softly */
+      background: linear-gradient(to bottom,
+        #fff 0,
+        #f2f2f2 calc(var(--fade) * .12),
+        #d6d6d6 calc(var(--fade) * .25),
+        #a8a8a8 calc(var(--fade) * .40),
+        #6e6e6e calc(var(--fade) * .55),
+        #383838 calc(var(--fade) * .70),
+        #121212 calc(var(--fade) * .85),
+        #000 var(--fade),
+        #000 calc(100% - var(--fade)),
+        #121212 calc(100% - var(--fade) * .85),
+        #383838 calc(100% - var(--fade) * .70),
+        #6e6e6e calc(100% - var(--fade) * .55),
+        #a8a8a8 calc(100% - var(--fade) * .40),
+        #d6d6d6 calc(100% - var(--fade) * .25),
+        #f2f2f2 calc(100% - var(--fade) * .12),
+        #fff 100%);
+    }
+    .noir img {
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      /* soften the photo's edges into the black */
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 62%, transparent 100%);
+              mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 62%, transparent 100%);
+    }
+    .noir .kicker {
+      font-family: var(--serif-sc);
+      font-size: 11px;
+      letter-spacing: .22em;
+      color: #9b958d;
+      margin-top: 8px;
+    }
+    .noir h2 {
+      font-family: var(--serif-sc);
+      font-weight: 400;
+      font-size: 32px;
+      letter-spacing: .02em;
+      margin: 10px 0 18px;
+    }
+    .noir p.lede {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.55;
+      color: #f1ede7;
+      margin-bottom: 14px;
+    }
+    .noir p.body {
+      font-family: var(--serif);
+      font-size: 15px;
+      line-height: 1.75;
+      color: #cfcac3;
+    }
+    .noir .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      font-family: var(--serif-sc);
+      font-size: 12px;
+      letter-spacing: .14em;
+      color: #fff;
+      text-decoration: none;
+    }
+    .noir .cta::before, .noir .cta::after {
+      content: "";
+      width: 28px; height: 1px;
+      background: rgba(255,255,255,.5);
+    }
+
     footer {
       padding: 40px 0 46px;
       text-align: center;
@@ -388,6 +469,16 @@
             <a class="mini" href="#"><img src="assets/img/design-emotion.jpg" alt=""><div class="body"><p class="when">5 min | Sept 2026</p><h4>Where Design Meets Emotion: Creating Spaces That Feel Like Home</h4></div></a>
           </div>
           <a class="see-more" href="#">See more</a>
+        </section>
+
+        <!-- NOIR FEATURE -->
+        <section class="noir">
+          <img src="assets/img/quiet-power.jpg" alt="Portrait of a woman in a wide-brimmed black hat, eyes closed">
+          <p class="kicker">The Velour Essay</p>
+          <h2>Quiet Power</h2>
+          <p class="lede">The most memorable presence in the room is rarely the loudest.</p>
+          <p class="body">A wide brim, a bare shoulder, a single shade of black. True elegance lives in what is held back: the confidence to let silhouette, shadow and stillness speak for you. This season, we celebrate restraint as the ultimate luxury.</p>
+          <a class="cta" href="#">Read more</a>
         </section>
 
         <footer>
