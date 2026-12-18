@@ -578,6 +578,7 @@
       color: #3d3935;
       margin: 0 0 16px;
     }
+    .article .divider { margin-top: 14px; }
     .article-related { padding: 22px 0 28px; }
     .article-toast {
       position: absolute; left: 50%; bottom: 100px; z-index: 38;
@@ -720,7 +721,7 @@
       padding: 0 22px;
       margin: 0;
     }
-    #results, #history { padding-top: 54px; }
+    #results, #history, #category { padding-top: 54px; }
     .page-back {
       display: grid; place-items: center;
       width: 36px; height: 36px;
@@ -775,16 +776,17 @@
       margin: 0;
     }
     .gate button {
-      margin-top: 22px;
-      min-width: 150px;
-      height: 42px;
-      padding: 0 28px;
+      margin-top: 20px;
+      min-width: 120px;
+      height: 36px;
+      padding: 0 22px;
       border: 0;
-      border-radius: 14px;
+      border-radius: 12px;
       background: #000;
       color: #fff;
       font-family: var(--serif-sc);
-      font-size: 18px;
+      font-size: 15px;
+      letter-spacing: .04em;
       cursor: pointer;
     }
     .page.is-gated .grid { display: none; }
@@ -829,7 +831,7 @@
       .article { bottom: calc(64px + env(safe-area-inset-bottom)); }
       .search { bottom: calc(64px + env(safe-area-inset-bottom)); padding-top: calc(env(safe-area-inset-top) + 16px); }
       .page { bottom: calc(64px + env(safe-area-inset-bottom)); padding-top: calc(env(safe-area-inset-top) + 24px); }
-      #results, #history { padding-top: calc(env(safe-area-inset-top) + 12px); }
+      #results, #history, #category { padding-top: calc(env(safe-area-inset-top) + 12px); }
       .article-top { padding-top: calc(env(safe-area-inset-top) + 12px); }
       .article-toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
     }
@@ -922,7 +924,7 @@
             <a class="mini" href="#/article/the-art-of-escaping" data-article="the-art-of-escaping" data-category="Living in Style"><img src="assets/img/escaping.jpg" alt=""><div class="body"><p class="cat">Living in Style</p><p class="when">10 min | Nov 2026</p><h4>The Art of Escaping: Destinations That Inspire the Soul</h4><p class="by">By Sienna Vale</p></div></a>
             <a class="mini" href="#/article/where-design-meets-emotion" data-article="where-design-meets-emotion" data-category="Living in Style"><img src="assets/img/design-emotion.jpg" alt=""><div class="body"><p class="cat">Living in Style</p><p class="when">5 min | Sept 2026</p><h4>Where Design Meets Emotion: Creating Spaces That Feel Like Home</h4><p class="by">By Theo Laurent</p></div></a>
           </div>
-          <a class="see-more" href="#">See more</a>
+          <a class="see-more" href="#/category/Living%20in%20Style" data-category="Living in Style">See more</a>
         </section>
 
         <svg class="divider" viewBox="0 0 320 24" role="separator" aria-hidden="true"><use href="#velour-divider"/></svg>
@@ -936,7 +938,7 @@
             <a class="mini" href="#/article/the-art-of-accessorizing" data-article="the-art-of-accessorizing" data-category="Fashion"><img src="assets/img/edit-accessorizing.jpg" alt="" style="object-position: 50% 50%"><div class="body"><p class="cat">Fashion</p><p class="when">7 min | Oct 2026</p><h4>The Art of Accessorizing: Pieces That Speak Volumes</h4><p class="by">By Elodie Marchand</p></div></a>
             <a class="mini" href="#/article/the-capsule-wardrobe" data-article="the-capsule-wardrobe" data-category="Fashion"><img src="assets/img/edit-capsule.jpg" alt="" style="object-position: 50% 25%"><div class="body"><p class="cat">Fashion</p><p class="when">5 min | Oct 2026</p><h4>The Capsule Wardrobe: Building a Timeless Collection</h4><p class="by">By Victoria Hale</p></div></a>
           </div>
-          <a class="see-more" href="#">See more</a>
+          <a class="see-more" href="#/category/Fashion" data-category="Fashion">See more</a>
         </section>
 
         <svg class="divider" viewBox="0 0 320 24" role="separator" aria-hidden="true"><use href="#velour-divider"/></svg>
@@ -963,7 +965,7 @@
             <a class="mini" href="#/article/the-streetwear-revolution" data-article="the-streetwear-revolution" data-category="Men's"><img src="assets/img/men-streetwear.jpg" alt="" style="object-position: 50% 30%"><div class="body"><p class="cat">Men's</p><p class="when">7 min | Oct 2026</p><h4>The Streetwear Revolution: Where Luxury Meets Urban Culture</h4><p class="by">By Kai Okafor</p></div></a>
             <a class="mini" href="#/article/the-modern-gentleman" data-article="the-modern-gentleman" data-category="Men's"><img src="assets/img/men-gentleman.jpg" alt="" style="object-position: 50% 25%"><div class="body"><p class="cat">Men's</p><p class="when">5 min | Oct 2026</p><h4>Redefining the Modern Gentleman</h4><p class="by">By Daniel Reyes</p></div></a>
           </div>
-          <a class="see-more" href="#">See more</a>
+          <a class="see-more" href="#/category/Men%27s" data-category="Men's">See more</a>
         </section>
 
         <svg class="divider" viewBox="0 0 320 24" role="separator" aria-hidden="true"><use href="#velour-divider"/></svg>
@@ -977,7 +979,7 @@
             <a class="mini" href="#/article/icons-in-motion" data-article="icons-in-motion" data-category="Celebrity"><img src="assets/img/celeb-motion.jpg" alt="" style="object-position: 45% 60%"><div class="body"><p class="cat">Celebrity</p><p class="when">7 min | Aug 2026</p><h4>Icons in Motion: The Evolution of Celebrity Style</h4><p class="by">By Sofia Laine</p></div></a>
             <a class="mini" href="#/article/the-art-of-reinvention" data-article="the-art-of-reinvention" data-category="Celebrity"><img src="assets/img/celeb-reinvention.jpg" alt="" style="object-position: 50% 35%"><div class="body"><p class="cat">Celebrity</p><p class="when">5 min | Jul 2026</p><h4>The Art of Reinvention: Redefining Fame Through Change</h4><p class="by">By Lena Arden</p></div></a>
           </div>
-          <a class="see-more" href="#">See more</a>
+          <a class="see-more" href="#/category/Celebrity" data-category="Celebrity">See more</a>
         </section>
 
         <svg class="divider" viewBox="0 0 320 24" role="separator" aria-hidden="true"><use href="#velour-divider"/></svg>
@@ -1015,6 +1017,7 @@
         <p class="article-meta"></p>
         <p class="article-by"></p>
         <div class="article-body"></div>
+        <svg class="divider" viewBox="0 0 320 24" role="separator" aria-hidden="true"><use href="#velour-divider"/></svg>
         <section class="article-related">
           <h2 class="section-title">Related</h2>
           <div class="rail"></div>
@@ -1061,6 +1064,16 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>
         </button>
         <h1>Search Results</h1>
+        <p class="page-sub"></p>
+        <div class="grid"></div>
+      </section>
+
+      <!-- CATEGORY PAGE ("See more": every card in one category) -->
+      <section class="page" id="category" aria-hidden="true">
+        <button class="page-back" type="button" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>
+        </button>
+        <h1></h1>
         <p class="page-sub"></p>
         <div class="grid"></div>
       </section>
@@ -1282,7 +1295,8 @@
       const savedPage = document.getElementById('saved');
       const resultsPage = document.getElementById('results');
       const historyPage = document.getElementById('history');
-      const views = { search: search, saved: savedPage, results: resultsPage, history: historyPage };
+      const categoryPage = document.getElementById('category');
+      const views = { search: search, saved: savedPage, results: resultsPage, history: historyPage, category: categoryPage };
       const tabs = [...document.querySelectorAll('.tabbar a')];
       const tab = (name) => tabs.find((t) => t.getAttribute('aria-label') === name);
       function setTab(t) {
@@ -1298,6 +1312,8 @@
         if (h === '#/search') return { view: 'search' };
         if (h === '#/saved') return { view: 'saved' };
         if (h === '#/history') return { view: 'history' };
+        const c = h.match(/^#\/category\/(.+)$/);
+        if (c) return { view: 'category', cat: decodeURIComponent(c[1]) };
         if (h.indexOf('#/results') === 0) return { view: 'results', params: new URLSearchParams(h.split('?')[1] || '') };
         return { view: 'home' };
       }
@@ -1391,6 +1407,14 @@
         resultsPage.scrollTop = 0;
       }
 
+      function renderCategory(cat) {
+        const found = list.filter((a) => a.category === cat);
+        categoryPage.querySelector('h1').textContent = cat.replace("'", '’');
+        categoryPage.querySelector('.page-sub').textContent = found.length + (found.length === 1 ? ' article' : ' articles');
+        categoryPage.querySelector('.grid').replaceChildren(...found.map(gridCard));
+        categoryPage.scrollTop = 0;
+      }
+
       function renderHistory() {
         if (gate(historyPage, 'history')) return;
         const grid = historyPage.querySelector('.grid');
@@ -1418,6 +1442,7 @@
           if (base === 'saved') renderSaved();
           if (base === 'results') renderResults(r.params);
           if (base === 'history') renderHistory();
+          if (base === 'category') renderCategory(r.cat);
         }
         Object.keys(views).forEach((k) => {
           const on = k === base;
@@ -1432,8 +1457,8 @@
         } else {
           page.classList.remove('is-open');
           page.setAttribute('aria-hidden', 'true');
-          document.title = { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'History' }[base]
-            ? { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'History' }[base] + ' — Velour'
+          document.title = { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'History', category: categoryPage.querySelector('h1').textContent }[base]
+            ? { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'History', category: categoryPage.querySelector('h1').textContent }[base] + ' — Velour'
             : 'Velour — Mobile Prototype';
         }
 
@@ -1465,6 +1490,12 @@
         if (depth > 0) { depth--; history.back(); }
         else { history.replaceState(null, '', '#/search'); route(); }
       }));
+
+      // Category page back button: return to where the reader came from (home feed)
+      categoryPage.querySelector('.page-back').addEventListener('click', () => {
+        if (depth > 0) { depth--; history.back(); }
+        else { history.replaceState(null, '', location.pathname + location.search); route(); }
+      });
 
       // Menu bar
       tabs.forEach((t) => t.addEventListener('click', () => {
