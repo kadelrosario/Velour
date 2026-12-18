@@ -1646,7 +1646,7 @@
         if (pMsg) return lPass.focus();
         finishLogin();
       });
-      loginPage.querySelectorAll('.login-social').forEach((b) => b.addEventListener('click', finishLogin));
+      // Google / Facebook buttons are visual only for now: tapping them does nothing
       loginPage.querySelector('.login-register-link').addEventListener('click', (e) => {
         e.preventDefault();
         flash('Registration page coming soon');
