@@ -450,18 +450,7 @@
       overflow: visible;
     }
 
-    footer {
-      padding: 40px 0 46px;
-      text-align: center;
-    }
-    footer img { width: 130px; opacity: .85; }
-    footer p {
-      font-family: var(--serif-sc);
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 10px;
-      letter-spacing: .06em;
-    }
+    main.scroller > section:last-of-type { padding-bottom: 48px; }
 
     /* ───────────── Real phones: drop the frame ───────────── */
     @media (max-width: 500px) {
@@ -613,14 +602,6 @@
           </div>
           <a class="see-more" href="#">See more</a>
         </section>
-
-        <svg class="divider" viewBox="0 0 320 24" role="separator" aria-hidden="true"><use href="#velour-divider"/></svg>
-
-
-        <footer>
-          <img src="assets/img/velour-logo.png" alt="Velour">
-          <p>© 2026 Velour</p>
-        </footer>
       </main>
 
       <div class="home-indicator"></div>
