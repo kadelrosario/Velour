@@ -1188,7 +1188,7 @@
         <h2>Categories</h2>
         <ul class="search-cats"></ul>
 
-        <h2 class="search-history"><a href="#/history">History</a></h2>
+        <h2 class="search-history"><a href="#/history">Recently Read</a></h2>
 
         <form class="news" action="#" novalidate>
           <h2>Newsletter</h2>
@@ -1315,7 +1315,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>
           </button>
         </div>
-        <h1>Your History</h1>
+        <h1>Recently Read</h1>
         <div class="grid"></div>
       </section>
 
@@ -1568,7 +1568,7 @@
       function setLoggedIn(on) { try { on ? localStorage.setItem('velour-user', 'in') : localStorage.removeItem('velour-user'); } catch (e) {} }
       const GATE_TEXT = {
         saved: 'Log in to access your saved articles and pick up right where you left off. Keep all your favorite stories in one place, ready to read anytime.',
-        history: 'Log in to see your reading history and pick up right where you left off. Every story you open stays in one place, ready to revisit anytime.'
+        history: 'Log in to see the stories you’ve recently read and pick up right where you left off. Every story you open stays in one place, ready to revisit anytime.'
       };
       // Returns true (and shows the log-in screen) when the reader is logged out
       function gate(pg, key) {
@@ -1662,7 +1662,7 @@
         if (!ids.length) {
           const p = document.createElement('p');
           p.className = 'page-empty';
-          p.textContent = 'No history yet. Articles you open will appear here.';
+          p.textContent = 'Nothing here yet. Articles you open will appear here.';
           grid.after(p);
         }
         historyPage.scrollTop = 0;
@@ -1702,8 +1702,8 @@
         } else {
           page.classList.remove('is-open');
           page.setAttribute('aria-hidden', 'true');
-          document.title = { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'History', login: 'Login', register: 'Sign up', registered: 'Registration successful', category: categoryPage.querySelector('h1').textContent }[base]
-            ? { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'History', login: 'Login', register: 'Sign up', registered: 'Registration successful', category: categoryPage.querySelector('h1').textContent }[base] + ' — Velour'
+          document.title = { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'Recently Read', login: 'Login', register: 'Sign up', registered: 'Registration successful', category: categoryPage.querySelector('h1').textContent }[base]
+            ? { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'Recently Read', login: 'Login', register: 'Sign up', registered: 'Registration successful', category: categoryPage.querySelector('h1').textContent }[base] + ' — Velour'
             : 'Velour — Mobile Prototype';
         }
 
