@@ -666,6 +666,17 @@
       letter-spacing: .04em;
       cursor: pointer;
     }
+    .news-error {
+      min-height: 0;
+      margin: 8px 2px 0;
+      text-align: left;
+      font-family: var(--serif);
+      font-size: 13px;
+      color: #ff8f86;
+    }
+    .news-error:empty { display: none; }
+    .news input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #ff8f86; }
+    .news.is-done .news-error { display: none; }
     .news-thanks { display: none; font-family: var(--serif-sc); font-size: 15px; margin-top: 18px; }
     .news.is-done input, .news.is-done button { display: none; }
     .news.is-done .news-thanks { display: block; }
@@ -988,7 +999,8 @@
 
         <form class="news" action="#" novalidate>
           <h2>Newsletter</h2>
-          <input type="email" placeholder="Your email" aria-label="Email address" autocomplete="email" required>
+          <input type="email" placeholder="Your email" aria-label="Email address" autocomplete="email" required aria-describedby="news-error">
+          <p class="news-error" id="news-error" role="alert"></p>
           <button type="submit">Sign me up</button>
           <p class="news-thanks">Thank you, you’re on the list.</p>
           <div class="news-copy">
@@ -1370,10 +1382,21 @@
         li.append(link); return li;
       }));
       const news = search.querySelector('.news');
+      // Error message sits under the field (no browser pop-up); clears as you type
+      news.querySelector('input').addEventListener('input', (e) => {
+        news.querySelector('.news-error').textContent = '';
+        e.target.removeAttribute('aria-invalid');
+      });
       news.addEventListener('submit', (e) => {
         e.preventDefault();
         const email = news.querySelector('input');
-        if (!email.checkValidity()) { email.reportValidity(); return; }
+        const err = news.querySelector('.news-error');
+        const v = email.value.trim();
+        const msg = !v ? 'Please enter your email address.'
+          : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? 'Please enter a valid email address.' : '';
+        err.textContent = msg;
+        email.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        if (msg) { email.focus(); return; }
         news.classList.add('is-done');
       });
 
