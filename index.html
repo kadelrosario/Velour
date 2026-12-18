@@ -505,7 +505,7 @@
     .article {
       position: absolute;
       left: 0; right: 0; top: 0; bottom: 84px;   /* stops at the menu bar */
-      z-index: 35;
+      z-index: 37;
       background: var(--paper);
       overflow-y: auto;
       overflow-x: hidden;
@@ -580,7 +580,7 @@
     }
     .article-related { padding: 22px 0 28px; }
     .article-toast {
-      position: absolute; left: 50%; bottom: 100px; z-index: 36;
+      position: absolute; left: 50%; bottom: 100px; z-index: 38;
       transform: translate(-50%, 8px);
       padding: 8px 14px; border-radius: 16px;
       background: #111; color: #fff;
@@ -596,7 +596,7 @@
     .search {
       position: absolute;
       left: 0; right: 0; top: 0; bottom: 84px;
-      z-index: 36;
+      z-index: 34;
       background: #000;
       color: #fff;
       overflow-y: auto;
@@ -609,7 +609,7 @@
       transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
     }
     .search::-webkit-scrollbar { display: none; }
-    .screen.is-search .search {
+    .search.is-open {
       opacity: 1; visibility: visible; transform: none;
       transition: opacity .3s ease, transform .3s ease, visibility 0s;
     }
@@ -678,6 +678,78 @@
     }
     .news-copy p + p { margin-top: 16px; }
 
+
+    /* Only our own X: hide the browser's built-in clear button */
+    .search input::-webkit-search-cancel-button,
+    .search input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+    .search input::-ms-clear { display: none; }
+
+    /* ───────────── Saved + Search Results pages (3-column grid) ───────────── */
+    .page {
+      position: absolute;
+      left: 0; right: 0; top: 0; bottom: 84px;
+      z-index: 34;
+      background: var(--paper);
+      overflow-y: auto;
+      scrollbar-width: none;
+      overscroll-behavior: contain;
+      padding: 66px 0 32px;
+      opacity: 0; visibility: hidden;
+      transition: opacity .25s ease, visibility 0s linear .25s;
+    }
+    .page::-webkit-scrollbar { display: none; }
+    .page.is-open { opacity: 1; visibility: visible; transition: opacity .25s ease, visibility 0s; }
+    .page h1 {
+      font-family: var(--serif-sc);
+      font-weight: 400;
+      font-size: 30px;
+      line-height: 1.15;
+      padding: 0 22px;
+      margin: 0;
+    }
+    .page-sub {
+      font-family: var(--serif-sc);
+      font-size: 12px;
+      letter-spacing: .08em;
+      color: #6f6a64;
+      padding: 0 22px;
+      margin: 6px 0 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px 10px;
+      padding: 22px 16px 0;
+      align-items: start;
+    }
+    .grid .mini { display: flex; flex-direction: column; height: 100%; }
+    .grid .mini img { aspect-ratio: 4 / 5; }
+    .grid .mini .body { padding: 7px 7px 9px; min-height: 0; }
+    .grid .mini .cat, .grid .mini .when, .grid .mini .by { font-size: 9px; letter-spacing: .04em; }
+    .grid .mini .when { margin-bottom: 4px; }
+    .grid .mini .by { padding-top: 6px; }
+    .grid .mini h4 { font-size: 12px; line-height: 1.35; -webkit-line-clamp: 6; }
+    .grid-item { display: flex; flex-direction: column; height: 100%; transition: opacity .25s ease, transform .25s ease; }
+    .grid-item .mini { flex: 1; }
+    .grid-item.is-removing { opacity: 0; transform: scale(.96); }
+    .unsave {
+      align-self: flex-start;
+      margin-top: 6px;
+      width: 28px; height: 28px;
+      display: grid; place-items: center;
+      border: 0; padding: 0; background: none; color: var(--ink);
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .unsave svg { width: 16px; height: 16px; }
+    .page-empty {
+      font-family: var(--serif);
+      font-size: 15px;
+      line-height: 1.7;
+      color: #6f6a64;
+      text-align: center;
+      padding: 60px 34px 0;
+    }
+
     /* Menu bar flips to white while search is open */
     .tabbar, .home-indicator { transition: background-color .3s ease; }
     .tabbar a { transition: opacity .25s ease, color .3s ease; }
@@ -709,6 +781,7 @@
       .scroller { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
       .article { bottom: calc(64px + env(safe-area-inset-bottom)); }
       .search { bottom: calc(64px + env(safe-area-inset-bottom)); padding-top: calc(env(safe-area-inset-top) + 16px); }
+      .page { bottom: calc(64px + env(safe-area-inset-bottom)); padding-top: calc(env(safe-area-inset-top) + 24px); }
       .article-top { padding-top: calc(env(safe-area-inset-top) + 12px); }
       .article-toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
     }
@@ -905,7 +978,7 @@
       <section class="search" id="search" aria-hidden="true" aria-label="Search">
         <form class="search-field" role="search" action="#">
           <input type="search" placeholder="Search Velour" aria-label="Search articles" autocomplete="off" enterkeyhint="search">
-          <button class="search-close" type="button" aria-label="Close search">
+          <button class="search-close" type="button" aria-label="Clear search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg>
           </button>
         </form>
@@ -923,6 +996,19 @@
             <p>Subscribe to our newsletter and get the stories worth reading delivered straight to your inbox.</p>
           </div>
         </form>
+      </section>
+
+      <!-- SAVED PAGE (bookmark tab) -->
+      <section class="page" id="saved" aria-hidden="true">
+        <h1>Your saved articles</h1>
+        <div class="grid"></div>
+      </section>
+
+      <!-- SEARCH RESULTS PAGE -->
+      <section class="page" id="results" aria-hidden="true">
+        <h1>Search Results</h1>
+        <p class="page-sub"></p>
+        <div class="grid"></div>
       </section>
 
       <nav class="tabbar" aria-label="Main menu">
@@ -1123,32 +1209,124 @@
 
       const screen = document.querySelector('.screen');
       const search = document.getElementById('search');
+      const savedPage = document.getElementById('saved');
+      const resultsPage = document.getElementById('results');
+      const views = { search: search, saved: savedPage, results: resultsPage };
       const tabs = [...document.querySelectorAll('.tabbar a')];
       const tab = (name) => tabs.find((t) => t.getAttribute('aria-label') === name);
       function setTab(t) {
         tabs.forEach((x) => { x.classList.remove('is-active'); x.removeAttribute('aria-current'); });
         t.classList.add('is-active'); t.setAttribute('aria-current', 'page');
       }
+      let base = 'home';      // the page under an open article
+
+      function parse() {
+        const h = location.hash;
+        const m = h.match(/^#\/article\/([\w-]+)/);
+        if (m) return { article: byId[m[1]] };
+        if (h === '#/search') return { view: 'search' };
+        if (h === '#/saved') return { view: 'saved' };
+        if (h.indexOf('#/results') === 0) return { view: 'results', params: new URLSearchParams(h.split('?')[1] || '') };
+        return { view: 'home' };
+      }
+
+      function gridCard(a) {
+        const wrap = document.createElement('div');
+        wrap.className = 'grid-item';
+        wrap.append(card(a));
+        return wrap;
+      }
+
+      function renderSaved() {
+        const grid = savedPage.querySelector('.grid');
+        const ids = saved().filter((id) => byId[id]);
+        if (!ids.length) {
+          const p = document.createElement('p');
+          p.className = 'page-empty';
+          p.textContent = 'No saved articles yet. Tap the bookmark on any article to keep it here.';
+          grid.replaceChildren(); grid.after(p);
+          savedPage.querySelectorAll('.page-empty').forEach((x, i) => { if (i) x.remove(); });
+          return;
+        }
+        savedPage.querySelectorAll('.page-empty').forEach((x) => x.remove());
+        grid.replaceChildren(...ids.map((id) => {
+          const item = gridCard(byId[id]);
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'unsave';
+          b.setAttribute('aria-label', 'Remove from saved');
+          b.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10a.8.8 0 0 1 .8.8V21l-5.8-4.6L6.2 21V3.8A.8.8 0 0 1 7 3Z"/></svg>';
+          b.addEventListener('click', () => {
+            setSaved(saved().filter((x) => x !== id));
+            item.classList.add('is-removing');
+            flash('Removed from saved');
+            setTimeout(renderSaved, 250);
+          });
+          item.append(b);
+          return item;
+        }));
+      }
+
+      function renderResults(params) {
+        const grid = resultsPage.querySelector('.grid');
+        const sub = resultsPage.querySelector('.page-sub');
+        const q = (params.get('q') || '').trim();
+        const cat = params.get('cat');
+        let found;
+        if (cat) {
+          found = list.filter((a) => a.category === cat);
+        } else {
+          const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+          found = list.filter((a) => {
+            const text = [a.title, a.category, a.author, a.body.join(' ')].join(' ').toLowerCase();
+            return words.length && words.every((w) => text.includes(w));
+          });
+        }
+        const label = cat || ('“' + q + '”');
+        sub.textContent = label + ' · ' + found.length + (found.length === 1 ? ' article' : ' articles');
+        resultsPage.querySelectorAll('.page-empty').forEach((x) => x.remove());
+        grid.replaceChildren(...found.map(gridCard));
+        if (!found.length) {
+          const p = document.createElement('p');
+          p.className = 'page-empty';
+          p.textContent = 'Nothing found. Try another word, or pick a category.';
+          grid.after(p);
+        }
+        resultsPage.scrollTop = 0;
+      }
 
       function route() {
-        const isSearch = location.hash === '#/search';
-        screen.classList.toggle('is-search', isSearch);
-        search.setAttribute('aria-hidden', isSearch ? 'false' : 'true');
-        if (isSearch) setTab(tab('Discover'));
-        else if (tab('Discover').classList.contains('is-active')) setTab(tab('Home'));
+        const r = parse();
+        if (!r.article) {
+          base = r.view;
+          if (base === 'saved') renderSaved();
+          if (base === 'results') renderResults(r.params);
+        }
+        Object.keys(views).forEach((k) => {
+          const on = k === base;
+          views[k].classList.toggle('is-open', on);
+          views[k].setAttribute('aria-hidden', on ? 'false' : 'true');
+        });
 
-        const m = location.hash.match(/^#\/article\/([\w-]+)/);
-        const a = m && byId[m[1]];
-        if (a) {
-          fill(a);
+        if (r.article) {
+          fill(r.article);
           page.classList.add('is-open');
           page.setAttribute('aria-hidden', 'false');
         } else {
           page.classList.remove('is-open');
           page.setAttribute('aria-hidden', 'true');
-          document.title = isSearch ? 'Search — Velour' : 'Velour — Mobile Prototype';
-          if (!isSearch) depth = 0;
+          document.title = { search: 'Search', saved: 'Saved', results: 'Search Results' }[base]
+            ? { search: 'Search', saved: 'Saved', results: 'Search Results' }[base] + ' — Velour'
+            : 'Velour — Mobile Prototype';
         }
+
+        // Black search screen: flip the menu bar to white
+        screen.classList.toggle('is-search', base === 'search' && !r.article);
+
+        if (base === 'search' || base === 'results') setTab(tab('Discover'));
+        else if (base === 'saved') setTab(tab('Saved'));
+        else if (!tab('Profile').classList.contains('is-active')) setTab(tab('Home'));
+
+        if (base === 'home' && !r.article) depth = 0;
       }
 
       function goHome() {
@@ -1156,33 +1334,39 @@
         history.replaceState(null, '', location.pathname + location.search);
         route();
       }
+      function go(hash) { if (location.hash !== hash) location.hash = hash; }
 
-      window.addEventListener('hashchange', () => { if (/^#\/(article|search)/.test(location.hash)) depth++; route(); });
+      window.addEventListener('hashchange', () => { if (location.hash.length > 1) depth++; route(); });
       page.querySelector('.article-back').addEventListener('click', () => {
         if (depth > 0) { depth--; history.back(); }
         else { history.replaceState(null, '', location.pathname + location.search); route(); }
       });
 
-      // Menu bar: Discover opens search; any other tab closes it
+      // Menu bar
       tabs.forEach((t) => t.addEventListener('click', () => {
         const name = t.getAttribute('aria-label');
-        if (name === 'Discover') { if (location.hash !== '#/search') location.hash = '#/search'; return; }
-        if (screen.classList.contains('is-search') || (name === 'Home' && page.classList.contains('is-open'))) goHome();
+        if (name === 'Discover') return go('#/search');
+        if (name === 'Saved') return go('#/saved');
+        if (location.hash.length > 1) goHome();     // Home and Profile show the home feed
       }));
 
       // Search screen
       const q = search.querySelector('input[type="search"]');
-      search.querySelector('.search-field').addEventListener('submit', (e) => { e.preventDefault(); q.blur(); });
+      search.querySelector('.search-field').addEventListener('submit', (e) => {
+        e.preventDefault();
+        q.blur();
+        if (q.value.trim()) go('#/results?q=' + encodeURIComponent(q.value.trim()));
+      });
       search.querySelector('.search-close').addEventListener('click', () => {
-        if (q.value) { q.value = ''; q.focus(); } else { goHome(); }
+        q.value = ''; q.focus();   // X only clears the text
       });
       // Category list comes from the articles, so a new category shows up here by itself
       const cats = [...new Set(list.map((a) => a.category))];
       search.querySelector('.search-cats').replaceChildren(...cats.map((c) => {
         const li = document.createElement('li');
         const link = document.createElement('a');
-        link.href = '#'; link.dataset.category = c; link.textContent = c;
-        link.addEventListener('click', (e) => e.preventDefault());   // results page comes later
+        link.href = '#/results?cat=' + encodeURIComponent(c);
+        link.dataset.category = c; link.textContent = c;
         li.append(link); return li;
       }));
       const news = search.querySelector('.news');
