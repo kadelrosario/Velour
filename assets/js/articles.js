@@ -291,5 +291,112 @@ window.VELOUR_ARTICLES = [
       "The answer is not more willpower. It is a smaller first step that is hard to skip. Two minutes of stretching, one page of reading, a single glass of water before coffee: tiny enough that even a bad day cannot talk you out of it.",
       "Once the habit is automatic, it can grow. Small habits stick because they survive the days when motivation does not show up, and those are the days that decide everything."
     ]
+  },
+  /* ── Beauty ── */
+  {
+    id: "beyond-the-glow",
+    category: "Beauty",
+    title: "Beyond the Glow: The New Era of Skincare",
+    date: "December 2026", read: "8 min",
+    author: "Camille Duret",
+    image: "assets/img/beauty-glow.jpg",
+    body: [
+      "For years, skincare promised a glow that came from more: more steps, more serums, more acids layered on top of each other. The new era is quieter. Dermatologists and devoted users alike are trading ten-step routines for a handful of products that actually suit their skin.",
+      "Face oils, once feared, are back in the conversation because they do one thing well: they help the skin keep its own moisture. A few drops pressed in at night can do more than a shelf of half-used bottles.",
+      "The real change is in attitude. Skin is no longer a problem to be fixed but a living surface to be cared for, and a healthy glow is simply what that care looks like over time."
+    ]
+  },
+  {
+    id: "the-soft-glam-renaissance",
+    category: "Beauty",
+    title: "The Soft Glam Renaissance: Beauty Without Excess",
+    date: "October 2026", read: "10 min",
+    author: "Amara Okafor",
+    image: "assets/img/beauty-softglam.jpg",
+    body: [
+      "Soft glam sits between bare skin and full evening make-up. Bronzed lids, brushed-up brows and a lip one shade deeper than your own: polished, but never heavy.",
+      "Its return says something about how we want to be seen. After years of sharp contour and dramatic lashes, the appeal now is a face that looks like the best version of itself rather than a mask placed over it.",
+      "The technique is in restraint. Warm tones blended until there are no edges, highlight only where light would naturally fall, and skin left to show through. Beauty without excess is still beauty; it just trusts the face underneath."
+    ]
+  },
+  {
+    id: "the-scent-of-identity",
+    category: "Beauty",
+    title: "The Scent of Identity: Finding a Fragrance That Feels Like You",
+    date: "August 2026", read: "7 min",
+    author: "Henri Valois",
+    image: "assets/img/beauty-scent.jpg",
+    body: [
+      "A fragrance is the one part of your style no one can see, yet people remember it longest. The right scent becomes a signature, the quiet trace you leave in a room after you have gone.",
+      "Finding it takes patience. Perfumers advise testing on skin rather than paper, wearing a scent for a full day before deciding, and paying attention to how it feels in the late hours, when only the base notes remain.",
+      "The best choice rarely follows a trend. It is the bottle you reach for without thinking, the one that feels less like something you put on and more like something you already were."
+    ]
+  },
+  {
+    id: "beauty-as-art",
+    category: "Beauty",
+    title: "Beauty as Art: Breaking the Rules of Self-Expression",
+    date: "July 2026", read: "5 min",
+    author: "Luna Reyes",
+    image: "assets/img/beauty-art.jpg",
+    body: [
+      "Neon pinks swept up to the brow, cobalt liner along the lower lash, a jewel placed where no rule says it should go. For a new generation, make-up is less about correction and more about creation.",
+      "This movement borrows from painting and performance. The face becomes a canvas, and colour is chosen for feeling rather than for flattery. Nothing has to match, and nothing has to be subtle.",
+      "Breaking the rules is not about shock. It is about permission: to play, to change your look from day to day, and to treat beauty as a form of self-expression rather than a standard to meet."
+    ]
+  },
+
+  /* ── Culture ── */
+  {
+    id: "the-art-of-seeing",
+    category: "Culture",
+    title: "The Art of Seeing: Rediscovering Creativity in the Modern World",
+    date: "December 2026", read: "8 min",
+    author: "Elena Marques",
+    image: "assets/img/culture-seeing.jpg",
+    body: [
+      "Walk through the old streets of Porto and whole church walls are covered in blue and white tiles, centuries-old scenes painted one square at a time. Most people pass them on the way to somewhere else.",
+      "Creativity often starts not with making but with noticing. Artists have always trained their eyes before their hands, learning to see colour, rhythm and story in what others treat as background.",
+      "In a world built for scrolling, the art of seeing is a quiet rebellion. Slow down, look twice, and the ordinary city around you becomes a gallery you never knew you were living in."
+    ]
+  },
+  {
+    id: "the-sound-of-nostalgia",
+    category: "Culture",
+    title: "The Sound of Nostalgia: Why Old Music Never Goes Out of Style",
+    date: "October 2026", read: "10 min",
+    author: "Marco Bellini",
+    image: "assets/img/culture-nostalgia.jpg",
+    body: [
+      "In front of the Pantheon, a street musician draws a bow across a cello, and a crowd of strangers stops to listen. The melody is centuries old, yet no one treats it as a museum piece.",
+      "Old music lasts because it carries memory. A song can return us to a kitchen, a car ride or a first dance in a few notes, and every new listener adds their own memories to it.",
+      "Streaming has only made the past louder. Vinyl sales keep rising, classic albums top playlists, and young artists borrow freely from records made before they were born. Nostalgia is not looking back; it is keeping the best sounds alive."
+    ]
+  },
+  {
+    id: "beyond-the-screen",
+    category: "Culture",
+    title: "Beyond the Screen: The Timeless Influence of Cinema",
+    date: "August 2026", read: "7 min",
+    author: "Daniel Okoye",
+    image: "assets/img/culture-screen.jpg",
+    body: [
+      "The lights go down, the projector hums, and a beam of light cuts through the dark above rows of red seats. For more than a century, this moment has been one of the few rituals the whole world shares.",
+      "Cinema shapes far more than what we watch. It changes how we dress, how we speak, the cities we want to visit and the stories we tell about ourselves. A single film can outlive the decade that made it.",
+      "Streaming has brought movies home, but the theatre still matters. Watching with strangers, phones away, eyes on the same screen, turns a film into an event, and that shared silence is something no living room can fully copy."
+    ]
+  },
+  {
+    id: "the-beauty-of-tradition",
+    category: "Culture",
+    title: "The Beauty of Tradition: Preserving Craft in a Modern World",
+    date: "July 2026", read: "5 min",
+    author: "Priya Raman",
+    image: "assets/img/culture-tradition.jpg",
+    body: [
+      "In a narrow workshop doorway, a sculptor shapes a clay figure with a thin wooden tool, the same way his teachers did and theirs before them. Each piece takes days; no two are ever quite the same.",
+      "Traditional crafts carry knowledge that cannot be written down: how the clay should feel, when a surface is ready, where the hand should pause. When a maker stops working, that knowledge can vanish within a generation.",
+      "Preserving craft is not about freezing the past. It means buying from makers, learning their stories and valuing the time a handmade object holds. Tradition survives when it remains part of everyday life."
+    ]
   }
 ];
