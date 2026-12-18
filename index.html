@@ -727,12 +727,18 @@
       padding: 0 22px;
       margin: 0;
     }
-    #results, #history, #category, #register { padding-top: 54px; }
+    #results, #history, #category, #register { padding-top: 0; }
+    /* White top bar that stays put while the page scrolls (like the article page) */
+    .page-top {
+      position: sticky; top: 0; z-index: 3;
+      padding: 48px 18px 8px;
+      margin-bottom: 8px;
+      background: var(--paper);
+    }
     .page-back {
-      position: sticky; top: 54px; z-index: 3;   /* stays put while the page scrolls */
       display: grid; place-items: center;
       width: 42px; height: 42px;
-      margin: 0 0 16px 18px;
+      margin: 0;
       border: 0; padding: 0; border-radius: 50%;
       background: #ececec; color: var(--ink);
       cursor: pointer; -webkit-tap-highlight-color: transparent;
@@ -936,9 +942,9 @@
       .article { bottom: calc(64px + env(safe-area-inset-bottom)); }
       .search { bottom: calc(64px + env(safe-area-inset-bottom)); padding-top: calc(env(safe-area-inset-top) + 16px); }
       .page { bottom: calc(64px + env(safe-area-inset-bottom)); padding-top: calc(env(safe-area-inset-top) + 24px); }
-      #results, #history, #category, #register { padding-top: calc(env(safe-area-inset-top) + 12px); }
+      #results, #history, #category, #register { padding-top: 0; }
       #registered { padding-top: calc(env(safe-area-inset-top) + 70px); }
-      .page-back { top: calc(env(safe-area-inset-top) + 12px); }
+      .page-top { padding-top: calc(env(safe-area-inset-top) + 6px); }
       .article-top { padding-top: calc(env(safe-area-inset-top) + 12px); }
       .article-toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
     }
@@ -1195,9 +1201,11 @@
 
       <!-- SEARCH RESULTS PAGE -->
       <section class="page" id="results" aria-hidden="true">
-        <button class="page-back" type="button" aria-label="Back to search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>
-        </button>
+        <div class="page-top">
+          <button class="page-back" type="button" aria-label="Back to search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>
+          </button>
+        </div>
         <h1>Search Results</h1>
         <p class="page-sub"></p>
         <div class="grid"></div>
@@ -1229,9 +1237,11 @@
 
       <!-- SIGN UP PAGE ("Register here" on the login page) -->
       <section class="page" id="register" aria-hidden="true">
-        <button class="page-back" type="button" aria-label="Back to login">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>
-        </button>
+        <div class="page-top">
+          <button class="page-back" type="button" aria-label="Back to login">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>
+          </button>
+        </div>
         <h1>Sign up</h1>
         <form class="login-form register-form" action="#" novalidate>
           <label for="reg-first">First Name</label>
@@ -1278,9 +1288,11 @@
 
       <!-- CATEGORY PAGE ("See more": every card in one category) -->
       <section class="page" id="category" aria-hidden="true">
-        <button class="page-back" type="button" aria-label="Back">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>
-        </button>
+        <div class="page-top">
+          <button class="page-back" type="button" aria-label="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>
+          </button>
+        </div>
         <h1></h1>
         <p class="page-sub"></p>
         <div class="grid"></div>
@@ -1288,9 +1300,11 @@
 
       <!-- HISTORY PAGE (articles the reader has opened) -->
       <section class="page" id="history" aria-hidden="true">
-        <button class="page-back" type="button" aria-label="Back to search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>
-        </button>
+        <div class="page-top">
+          <button class="page-back" type="button" aria-label="Back to search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>
+          </button>
+        </div>
         <h1>Your History</h1>
         <div class="grid"></div>
       </section>
