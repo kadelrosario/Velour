@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Velour — Mobile Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Playfair+Display+SC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111;
+      --muted: #8a8580;
+      --tag: #e9e1d6;
+      --paper: #ffffff;
+      --desk: #ececec;
+      --serif: "Playfair Display", Georgia, serif;
+      --serif-sc: "Playfair Display SC", "Playfair Display", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--desk);
+      font-family: var(--serif);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ───────────── Phone frame (desktop only) ───────────── */
+    .phone {
+      width: 402px;            /* iPhone 17 */
+      height: 874px;
+      padding: 11px;
+      background: #0d0d0d;
+      border-radius: 62px;
+      position: relative;
+      box-shadow:
+        0 0 0 2px #2a2a2a,
+        0 40px 80px rgba(0,0,0,.22),
+        0 12px 24px rgba(0,0,0,.12);
+      flex-shrink: 0;
+    }
+    /* side buttons */
+    .phone::before, .phone::after {
+      content: "";
+      position: absolute;
+      width: 4px;
+      background: #1a1a1a;
+      border-radius: 2px;
+    }
+    .phone::before { left: -4px; top: 180px; height: 64px; box-shadow: 0 84px 0 #1a1a1a; }
+    .phone::after  { right: -4px; top: 220px; height: 96px; }
+
+    .screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 52px;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .island {
+      position: absolute;
+      top: 11px; left: 50%;
+      transform: translateX(-50%);
+      width: 124px; height: 36px;
+      background: #000;
+      border-radius: 20px;
+      z-index: 50;
+    }
+
+    .statusbar {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 54px;
+      padding: 0 34px 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+      font: 600 16px/1 -apple-system, "SF Pro Text", system-ui, sans-serif;
+      color: #111;
+      pointer-events: none;
+    }
+    .statusbar .icons { display: flex; gap: 6px; align-items: center; }
+
+    .home-indicator {
+      position: absolute;
+      bottom: 8px; left: 50%;
+      transform: translateX(-50%);
+      width: 136px; height: 5px;
+      border-radius: 3px;
+      background: rgba(0,0,0,.85);
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .scroller {
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+      overscroll-behavior: contain;
+    }
+    .scroller::-webkit-scrollbar { display: none; }
+
+    /* ───────────── Hero video ───────────── */
+    .hero {
+      position: relative;
+      height: 600px;
+      overflow: hidden;
+      background: #d9dadd;
+    }
+    .hero video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity .9s ease;
+    }
+    .hero video.is-active { opacity: 1; }
+
+    .hero .logo {
+      position: absolute;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 190px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-dots {
+      position: absolute;
+      bottom: 18px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; gap: 6px;
+      z-index: 2;
+    }
+    .hero-dots span {
+      width: 22px; height: 2px;
+      background: rgba(255,255,255,.45);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-dots span i {
+      position: absolute; inset: 0;
+      background: #fff;
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    /* ───────────── Sections ───────────── */
+    section { padding: 28px 0 8px; }
+
+    .section-title {
+      font-family: var(--serif-sc);
+      font-weight: 400;
+      font-size: 30px;
+      letter-spacing: .01em;
+      line-height: 1.1;
+      padding: 0 16px 14px;
+    }
+
+    /* The Latest — stacked feature cards */
+    .feature {
+      display: block;
+      padding: 0 22px 0 40px;
+      margin-bottom: 26px;
+      color: inherit;
+      text-decoration: none;
+    }
+    .feature .media {
+      aspect-ratio: 378 / 120;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 6px 10px rgba(0,0,0,.22);
+      margin-left: -4px;
+    }
+    .feature .media img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .6s ease;
+    }
+    .feature:active .media img,
+    .feature:hover .media img { transform: scale(1.04); }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 6px 6px;
+      font-family: var(--serif-sc);
+      font-size: 9px;
+      letter-spacing: .04em;
+      color: var(--muted);
+    }
+    .tag {
+      background: var(--tag);
+      color: #3a3632;
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-size: 8px;
+    }
+    .feature h3 {
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 1.35;
+      margin-left: 6px;
+    }
+
+    /* Living in style / The Edit — horizontal rails */
+    .rail {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 2px 16px 14px 26px;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 26px;
+      scrollbar-width: none;
+    }
+    .rail::-webkit-scrollbar { display: none; }
+
+    /* Desktop: hold and drag to scroll */
+    @media (hover: hover) and (pointer: fine) {
+      .rail { cursor: grab; }
+      .rail.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+      .rail.is-dragging .mini { pointer-events: none; }
+      .rail img { -webkit-user-drag: none; user-select: none; }
+      .rail { user-select: none; }
+    }
+
+    .mini {
+      flex: 0 0 98px;
+      scroll-snap-align: start;
+      background: #fff;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,.25);
+      color: inherit;
+      text-decoration: none;
+      position: relative;
+    }
+    .mini img {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      display: block;
+    }
+    .mini .body { padding: 7px 5px 9px; min-height: 52px; }
+    .mini .when {
+      font-family: var(--serif-sc);
+      font-size: 5.5px;
+      color: var(--muted);
+      letter-spacing: .03em;
+      margin-bottom: 4px;
+    }
+    .mini h4 {
+      font-family: var(--serif-sc);
+      font-weight: 400;
+      font-size: 7.5px;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .see-more {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 20px 4px;
+      font-family: var(--serif-sc);
+      font-size: 8px;
+      letter-spacing: .06em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .see-more::before {
+      content: "";
+      width: 32px; height: 1px;
+      background: #999;
+    }
+
+    footer {
+      padding: 40px 0 46px;
+      text-align: center;
+    }
+    footer img { width: 110px; opacity: .85; }
+    footer p {
+      font-family: var(--serif-sc);
+      font-size: 9px;
+      color: var(--muted);
+      margin-top: 10px;
+      letter-spacing: .06em;
+    }
+
+    /* ───────────── Real phones: drop the frame ───────────── */
+    @media (max-width: 500px) {
+      body { display: block; background: var(--paper); }
+      .phone {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: none;
+      }
+      .phone::before, .phone::after,
+      .island, .statusbar, .home-indicator { display: none; }
+      .screen { border-radius: 0; }
+      .hero { height: 78vh; }
+      .hero .logo { top: calc(env(safe-area-inset-top) + 28px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="island"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="icons">
+          <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .7 10.4 10.4 0 0 0 .8 3.6L2 4.9a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.3-1.3A6.6 6.6 0 0 0 8 4.3c-1.8 0-3.5.7-4.7 1.8l1.3 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.5c-.6 0-1.1.2-1.5.6L8 11.7l1.5-1.5c-.4-.4-.9-.6-1.5-.6Z"/></svg>
+          <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" opacity=".4"/></svg>
+        </span>
+      </div>
+
+      <main class="scroller">
+
+        <!-- HERO: three videos play one after another, then loop -->
+        <header class="hero" id="hero">
+          <video src="assets/video/hero-1.mp4" muted playsinline preload="auto" class="is-active"></video>
+          <video src="assets/video/hero-2.mp4" muted playsinline preload="metadata"></video>
+          <video src="assets/video/hero-3.mp4" muted playsinline preload="metadata"></video>
+          <img class="logo" src="assets/img/velour-logo.png" alt="Velour">
+          <div class="hero-dots"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+        </header>
+
+        <!-- THE LATEST -->
+        <section>
+          <h2 class="section-title">The Latest</h2>
+
+          <a class="feature" href="#">
+            <div class="media"><img src="assets/img/luxury.jpg" alt="" style="object-position: 50% 45%"></div>
+            <div class="meta"><span class="tag">Fashion</span><span>8 min read | December 2026</span></div>
+            <h3>The New Language of Luxury: Less, But Better</h3>
+          </a>
+
+          <a class="feature" href="#">
+            <div class="media"><img src="assets/img/beauty.jpg" alt="" style="object-position: 50% 30%"></div>
+            <div class="meta"><span class="tag">Beauty</span><span>5 min read | November 2026</span></div>
+            <h3>The Art of Effortless Beauty</h3>
+          </a>
+
+          <a class="feature" href="#">
+            <div class="media"><img src="assets/img/runway.jpg" alt="" style="object-position: 50% 40%"></div>
+            <div class="meta"><span class="tag">Spotlight</span><span>10 min read | November 2026</span></div>
+            <h3>Beyond the Runway: Where Fashion Becomes Art</h3>
+          </a>
+        </section>
+
+        <!-- LIVING IN STYLE -->
+        <section>
+          <h2 class="section-title">Living in Style</h2>
+          <div class="rail">
+            <a class="mini" href="#"><img src="assets/img/well-curated.jpg" alt=""><div class="body"><p class="when">5 min | Dec 2026</p><h4>A Life Well Curated: The Beauty of Thoughtful Living</h4></div></a>
+            <a class="mini" href="#"><img src="assets/img/morning-ritual.jpg" alt=""><div class="body"><p class="when">5 min | Nov 2026</p><h4>The Morning Ritual: Finding Luxury in Everyday Moments</h4></div></a>
+            <a class="mini" href="#"><img src="assets/img/escaping.jpg" alt=""><div class="body"><p class="when">10 min | Nov 2026</p><h4>The Art of Escaping: Destinations That Inspire the Soul</h4></div></a>
+            <a class="mini" href="#"><img src="assets/img/design-emotion.jpg" alt=""><div class="body"><p class="when">5 min | Sept 2026</p><h4>Where Design Meets Emotion: Creating Spaces That Feel Like Home</h4></div></a>
+          </div>
+          <a class="see-more" href="#">See more</a>
+        </section>
+
+        <!-- THE EDIT -->
+        <section>
+          <h2 class="section-title">The Edit</h2>
+          <div class="rail">
+            <a class="mini" href="#"><img src="assets/img/well-curated.jpg" alt=""><div class="body"><p class="when">5 min | Dec 2026</p><h4>A Life Well Curated: The Beauty of Thoughtful Living</h4></div></a>
+            <a class="mini" href="#"><img src="assets/img/morning-ritual.jpg" alt=""><div class="body"><p class="when">5 min | Nov 2026</p><h4>The Morning Ritual: Finding Luxury in Everyday Moments</h4></div></a>
+            <a class="mini" href="#"><img src="assets/img/escaping.jpg" alt=""><div class="body"><p class="when">10 min | Nov 2026</p><h4>The Art of Escaping: Destinations That Inspire the Soul</h4></div></a>
+            <a class="mini" href="#"><img src="assets/img/design-emotion.jpg" alt=""><div class="body"><p class="when">5 min | Sept 2026</p><h4>Where Design Meets Emotion: Creating Spaces That Feel Like Home</h4></div></a>
+          </div>
+          <a class="see-more" href="#">See more</a>
+        </section>
+
+        <footer>
+          <img src="assets/img/velour-logo.png" alt="Velour">
+          <p>© 2026 Velour</p>
+        </footer>
+      </main>
+
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+
+  <script>
+    // Shrink the phone frame to fit short desktop windows
+    (function () {
+      const phone = document.querySelector('.phone');
+      function fit() {
+        if (window.innerWidth <= 500) { phone.style.transform = ''; phone.style.margin = ''; return; }
+        const s = Math.min(1, (window.innerHeight - 40) / 874);
+        phone.style.transform = s < 1 ? 'scale(' + s + ')' : '';
+        phone.style.margin = s < 1 ? ((874 * s - 874) / 2) + 'px 0' : '';
+      }
+      fit();
+      window.addEventListener('resize', fit);
+    })();
+
+    // Play the hero videos in order: 1 → 2 → 3 → back to 1, with a crossfade.
+    (function () {
+      const videos = Array.from(document.querySelectorAll('#hero video'));
+      const bars = Array.from(document.querySelectorAll('.hero-dots i'));
+      let current = 0;
+
+      function play(i) {
+        const v = videos[i];
+        v.currentTime = 0;
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+        // Warm up the next clip so the switch has no gap
+        const next = videos[(i + 1) % videos.length];
+        next.preload = 'auto';
+        next.load();
+      }
+
+      function goTo(i) {
+        const prev = videos[current];
+        prev.classList.remove('is-active');
+        setTimeout(() => { if (prev !== videos[current]) prev.pause(); }, 1000);
+        bars.forEach((b, n) => { if (n !== i) b.style.transform = 'scaleX(0)'; });
+        current = i;
+        videos[current].classList.add('is-active');
+        play(current);
+      }
+
+      videos.forEach((v, i) => {
+        v.addEventListener('ended', () => { if (i === current) goTo((i + 1) % videos.length); });
+        v.addEventListener('timeupdate', () => {
+          if (i === current && v.duration) {
+            bars[i].style.transform = 'scaleX(' + (v.currentTime / v.duration) + ')';
+          }
+        });
+      });
+
+      play(0);
+    })();
+
+    // Rails: touch devices swipe natively; with a mouse, hold and drag.
+    document.querySelectorAll('.rail').forEach((rail) => {
+      let down = false, startX = 0, startScroll = 0, moved = 0;
+
+      rail.addEventListener('pointerdown', (e) => {
+        moved = 0;
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        down = true;
+        startX = e.clientX;
+        startScroll = rail.scrollLeft;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!down) return;
+        const dx = e.clientX - startX;
+        moved = Math.max(moved, Math.abs(dx));
+        if (moved > 4) rail.classList.add('is-dragging');
+        rail.scrollLeft = startScroll - dx;
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (!down) return;
+        down = false;
+        if (!rail.classList.contains('is-dragging')) return;
+        // Let snap settle on the nearest card after release
+        const before = rail.scrollLeft;
+        rail.classList.remove('is-dragging');
+        rail.scrollLeft = before;
+        const card = rail.querySelector('.mini');
+        const step = card.offsetWidth + 16;
+        rail.scrollTo({ left: Math.round(before / step) * step, behavior: 'smooth' });
+      });
+
+      // Don't treat a drag as a click on a card
+      rail.addEventListener('click', (e) => { if (moved > 4) e.preventDefault(); }, true);
+    });
+  </script>
+</body>
+</html>
