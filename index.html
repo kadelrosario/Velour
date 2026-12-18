@@ -765,6 +765,85 @@
       cursor: pointer; -webkit-tap-highlight-color: transparent;
     }
     .unsave svg { width: 22px; height: 22px; }
+    /* ───────────── Login page (Profile tab when logged out) ───────────── */
+    .login-form { padding: 22px 50px 0; }
+    .login-form label {
+      display: block;
+      font-family: var(--serif-sc);
+      font-size: 14px;
+      color: var(--ink);
+      margin: 14px 0 6px;
+    }
+    .login-form input {
+      display: block;
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid #555;
+      border-radius: 0;
+      background: #fff;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 16px;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    .login-form input:focus { border-color: #000; box-shadow: inset 0 0 0 1px #000; }
+    .login-form input[aria-invalid="true"] { border-color: #b3261e; box-shadow: inset 0 0 0 1px #b3261e; }
+    .login-error {
+      margin: 6px 0 0;
+      font-family: var(--serif);
+      font-size: 13px;
+      color: #b3261e;
+    }
+    .login-error:empty { display: none; }
+    .login-submit {
+      display: block;
+      margin: 22px auto 0;
+      min-width: 120px;
+      height: 36px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 10px;
+      background: #000;
+      color: #fff;
+      font-family: var(--serif-sc);
+      font-size: 15px;
+      letter-spacing: .04em;
+      cursor: pointer;
+    }
+    .login-register {
+      margin: 26px 0 0;
+      padding: 0 48px;
+      text-align: center;
+      font-family: var(--serif-sc);
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .login-register a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+    .login-or {
+      margin: 34px 0 22px;
+      text-align: center;
+      font-family: var(--serif-sc);
+      font-size: 14px;
+      letter-spacing: .1em;
+    }
+    .login-social {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%;
+      max-width: 280px;
+      height: 52px;
+      margin: 0 auto 14px;
+      border: 1px solid #555;
+      background: #fff;
+      color: var(--ink);
+      font-family: var(--serif-sc);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .login-social svg { width: 20px; height: 20px; flex: none; }
+
     /* Logged-out screen for Saved and History */
     .gate { padding: 110px 30px 0; text-align: center; }
     .gate p {
@@ -1068,6 +1147,30 @@
         <div class="grid"></div>
       </section>
 
+      <!-- LOGIN PAGE (Profile tab when logged out) -->
+      <section class="page" id="login" aria-hidden="true">
+        <h1>Login</h1>
+        <form class="login-form" action="#" novalidate>
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" autocomplete="email" aria-describedby="login-email-error">
+          <p class="login-error" id="login-email-error" role="alert"></p>
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" aria-describedby="login-password-error">
+          <p class="login-error" id="login-password-error" role="alert"></p>
+          <button class="login-submit" type="submit">Login</button>
+        </form>
+        <p class="login-register">Don’t have an account yet?<br><a href="#" class="login-register-link">Register here</a> to get started and enjoy access to all our features.</p>
+        <p class="login-or">or</p>
+        <button class="login-social" type="button" data-provider="Google">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.2 10.3v3.6h5c-.2 1.3-1.6 3.8-5 3.8-3 0-5.5-2.5-5.5-5.6S9.2 6.5 12.2 6.5c1.7 0 2.9.7 3.5 1.4l2.4-2.3C16.6 4.1 14.6 3.2 12.2 3.2 7.3 3.2 3.4 7.2 3.4 12s3.9 8.8 8.8 8.8c5.1 0 8.4-3.6 8.4-8.6 0-.6-.1-1-.2-1.5h-8.2Z"/></svg>
+          Connect with Google
+        </button>
+        <button class="login-social" type="button" data-provider="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/></svg>
+          Connect with Facebook
+        </button>
+      </section>
+
       <!-- CATEGORY PAGE ("See more": every card in one category) -->
       <section class="page" id="category" aria-hidden="true">
         <button class="page-back" type="button" aria-label="Back">
@@ -1296,7 +1399,8 @@
       const resultsPage = document.getElementById('results');
       const historyPage = document.getElementById('history');
       const categoryPage = document.getElementById('category');
-      const views = { search: search, saved: savedPage, results: resultsPage, history: historyPage, category: categoryPage };
+      const loginPage = document.getElementById('login');
+      const views = { search: search, saved: savedPage, results: resultsPage, history: historyPage, category: categoryPage, login: loginPage };
       const tabs = [...document.querySelectorAll('.tabbar a')];
       const tab = (name) => tabs.find((t) => t.getAttribute('aria-label') === name);
       function setTab(t) {
@@ -1312,6 +1416,7 @@
         if (h === '#/search') return { view: 'search' };
         if (h === '#/saved') return { view: 'saved' };
         if (h === '#/history') return { view: 'history' };
+        if (h.indexOf('#/login') === 0) return { view: 'login', params: new URLSearchParams(h.split('?')[1] || '') };
         const c = h.match(/^#\/category\/(.+)$/);
         if (c) return { view: 'category', cat: decodeURIComponent(c[1]) };
         if (h.indexOf('#/results') === 0) return { view: 'results', params: new URLSearchParams(h.split('?')[1] || '') };
@@ -1343,7 +1448,7 @@
         box.className = 'gate';
         const p = document.createElement('p'); p.textContent = GATE_TEXT[key];
         const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Login';
-        b.addEventListener('click', () => { setLoggedIn(true); flash('Logged in'); route(); });
+        b.addEventListener('click', () => { location.hash = '#/login?next=' + key; });
         box.append(p, b);
         pg.querySelector('.grid').after(box);
         return true;
@@ -1443,6 +1548,7 @@
           if (base === 'results') renderResults(r.params);
           if (base === 'history') renderHistory();
           if (base === 'category') renderCategory(r.cat);
+          if (base === 'login') loginNext = r.params.get('next') || '';
         }
         Object.keys(views).forEach((k) => {
           const on = k === base;
@@ -1457,8 +1563,8 @@
         } else {
           page.classList.remove('is-open');
           page.setAttribute('aria-hidden', 'true');
-          document.title = { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'History', category: categoryPage.querySelector('h1').textContent }[base]
-            ? { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'History', category: categoryPage.querySelector('h1').textContent }[base] + ' — Velour'
+          document.title = { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'History', login: 'Login', category: categoryPage.querySelector('h1').textContent }[base]
+            ? { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'History', login: 'Login', category: categoryPage.querySelector('h1').textContent }[base] + ' — Velour'
             : 'Velour — Mobile Prototype';
         }
 
@@ -1467,6 +1573,7 @@
 
         if (base === 'search' || base === 'results' || base === 'history') setTab(tab('Discover'));
         else if (base === 'saved') setTab(tab('Saved'));
+        else if (base === 'login') setTab(tab('Profile'));
         else if (!tab('Profile').classList.contains('is-active')) setTab(tab('Home'));
 
         if (base === 'home' && !r.article) depth = 0;
@@ -1497,12 +1604,49 @@
         else { history.replaceState(null, '', location.pathname + location.search); route(); }
       });
 
+      // Login page (prototype): any valid email + password signs in on this device.
+      // Nothing is sent anywhere and the password is never stored.
+      let loginNext = '';
+      function finishLogin() {
+        setLoggedIn(true);
+        flash('Logged in');
+        loginForm.reset();
+        const dest = (loginNext === 'saved' || loginNext === 'history') ? '#/' + loginNext : '';
+        history.replaceState(null, '', dest || (location.pathname + location.search));
+        route();
+      }
+      const loginForm = loginPage.querySelector('.login-form');
+      const lEmail = loginForm.querySelector('#login-email');
+      const lPass = loginForm.querySelector('#login-password');
+      function fieldError(input, msg) {
+        document.getElementById(input.id + '-error').textContent = msg;
+        input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      }
+      [lEmail, lPass].forEach((i) => i.addEventListener('input', () => fieldError(i, '')));
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const v = lEmail.value.trim();
+        const eMsg = !v ? 'Please enter your email address.'
+          : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? 'Please enter a valid email address.' : '';
+        const pMsg = lPass.value ? '' : 'Please enter your password.';
+        fieldError(lEmail, eMsg); fieldError(lPass, pMsg);
+        if (eMsg) return lEmail.focus();
+        if (pMsg) return lPass.focus();
+        finishLogin();
+      });
+      loginPage.querySelectorAll('.login-social').forEach((b) => b.addEventListener('click', finishLogin));
+      loginPage.querySelector('.login-register-link').addEventListener('click', (e) => {
+        e.preventDefault();
+        flash('Registration page coming soon');
+      });
+
       // Menu bar
       tabs.forEach((t) => t.addEventListener('click', () => {
         const name = t.getAttribute('aria-label');
         if (name === 'Discover') return go('#/search');
         if (name === 'Saved') return go('#/saved');
-        if (location.hash.length > 1) goHome();     // Home and Profile show the home feed
+        if (name === 'Profile' && !loggedIn()) return go('#/login');
+        if (location.hash.length > 1) goHome();     // Home (and Profile once logged in) show the home feed
       }));
 
       // Search screen
