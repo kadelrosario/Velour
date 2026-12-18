@@ -713,6 +713,12 @@
     }
     .page::-webkit-scrollbar { display: none; }
     .page.is-open { opacity: 1; visibility: visible; transition: opacity .25s ease, visibility 0s; }
+    /* Page to page: the new page fades in on top while the old one stays solid
+       underneath, so the home feed never shows through mid-transition */
+    .page.is-open, .search.is-open { z-index: 35; }
+    .page.is-leaving, .search.is-leaving {
+      transition: opacity 0s linear .3s, visibility 0s linear .3s, transform 0s linear .3s !important;
+    }
     .page h1 {
       font-family: var(--serif-sc);
       font-weight: 400;
@@ -1549,6 +1555,12 @@
           if (base === 'history') renderHistory();
           if (base === 'category') renderCategory(r.cat);
           if (base === 'login') loginNext = r.params.get('next') || '';
+        }
+        const prev = Object.keys(views).find((k) => views[k].classList.contains('is-open'));
+        if (prev && prev !== base && views[base]) {
+          const el = views[prev];
+          el.classList.add('is-leaving');
+          setTimeout(() => el.classList.remove('is-leaving'), 350);
         }
         Object.keys(views).forEach((k) => {
           const on = k === base;
