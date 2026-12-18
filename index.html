@@ -764,6 +764,30 @@
       cursor: pointer; -webkit-tap-highlight-color: transparent;
     }
     .unsave svg { width: 16px; height: 16px; }
+    /* Logged-out screen for Saved and History */
+    .gate { padding: 110px 30px 0; text-align: center; }
+    .gate p {
+      font-family: var(--serif);     /* same as The Latest titles */
+      font-weight: 400;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink);
+      margin: 0;
+    }
+    .gate button {
+      margin-top: 22px;
+      min-width: 150px;
+      height: 42px;
+      padding: 0 28px;
+      border: 0;
+      border-radius: 14px;
+      background: #000;
+      color: #fff;
+      font-family: var(--serif-sc);
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .page.is-gated .grid { display: none; }
     .page-empty {
       font-family: var(--serif);
       font-size: 15px;
@@ -1248,7 +1272,7 @@
         body.replaceChildren(...a.body.map((t) => { const p = document.createElement('p'); p.textContent = t; return p; }));
         rail.replaceChildren(...related(a).map(card));
         rail.scrollLeft = 0;
-        save.setAttribute('aria-pressed', saved().includes(a.id) ? 'true' : 'false');
+        save.setAttribute('aria-pressed', loggedIn() && saved().includes(a.id) ? 'true' : 'false');
         page.scrollTop = 0;
         document.title = a.title + ' — Velour';
       }
@@ -1285,7 +1309,32 @@
         return wrap;
       }
 
+      // Sign-in state (prototype): Saved and History need a logged-in reader
+      const loggedIn = () => { try { return localStorage.getItem('velour-user') === 'in'; } catch (e) { return false; } };
+      function setLoggedIn(on) { try { on ? localStorage.setItem('velour-user', 'in') : localStorage.removeItem('velour-user'); } catch (e) {} }
+      const GATE_TEXT = {
+        saved: 'Log in to access your saved articles and pick up right where you left off. Keep all your favorite stories in one place, ready to read anytime.',
+        history: 'Log in to see your reading history and pick up right where you left off. Every story you open stays in one place, ready to revisit anytime.'
+      };
+      // Returns true (and shows the log-in screen) when the reader is logged out
+      function gate(pg, key) {
+        pg.querySelectorAll('.gate').forEach((x) => x.remove());
+        const out = !loggedIn();
+        pg.classList.toggle('is-gated', out);
+        if (!out) return false;
+        pg.querySelectorAll('.page-empty').forEach((x) => x.remove());
+        const box = document.createElement('div');
+        box.className = 'gate';
+        const p = document.createElement('p'); p.textContent = GATE_TEXT[key];
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Login';
+        b.addEventListener('click', () => { setLoggedIn(true); flash('Logged in'); route(); });
+        box.append(p, b);
+        pg.querySelector('.grid').after(box);
+        return true;
+      }
+
       function renderSaved() {
+        if (gate(savedPage, 'saved')) return;
         const grid = savedPage.querySelector('.grid');
         const ids = saved().filter((id) => byId[id]);
         if (!ids.length) {
@@ -1343,6 +1392,7 @@
       }
 
       function renderHistory() {
+        if (gate(historyPage, 'history')) return;
         const grid = historyPage.querySelector('.grid');
         const ids = history_().filter((id) => byId[id]);
         historyPage.querySelectorAll('.page-empty').forEach((x) => x.remove());
@@ -1357,6 +1407,11 @@
       }
 
       function route() {
+        if (location.hash === '#/logout') {
+          setLoggedIn(false);
+          history.replaceState(null, '', location.pathname + location.search);
+          flash('Logged out');
+        }
         const r = parse();
         if (!r.article) {
           base = r.view;
@@ -1460,6 +1515,7 @@
 
       save.addEventListener('click', () => {
         if (!current) return;
+        if (!loggedIn()) { flash('Log in to save articles'); location.hash = '#/saved'; return; }
         let ids = saved();
         const on = !ids.includes(current.id);
         ids = on ? ids.concat(current.id) : ids.filter((x) => x !== current.id);
