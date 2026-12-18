@@ -251,14 +251,16 @@
       object-fit: cover;
       display: block;
     }
-    .mini .body { padding: 10px 10px 12px; min-height: 96px; }
-    .mini .when {
+    .mini { display: flex; flex-direction: column; }
+    .mini .body { padding: 10px 10px 12px; min-height: 96px; flex: 1; display: flex; flex-direction: column; }
+    .mini .when, .mini .by {
       font-family: var(--serif-sc);
       font-size: 10px;
       color: #6f6a64;
       letter-spacing: .03em;
       margin-bottom: 6px;
     }
+    .mini .by { margin: auto 0 0; padding-top: 8px; }
     .mini h4 {
       font-family: var(--serif);
       font-weight: 500;
@@ -451,10 +453,10 @@
         <section>
           <h2 class="section-title">Living in Style</h2>
           <div class="rail">
-            <a class="mini" href="#"><img src="assets/img/well-curated.jpg" alt=""><div class="body"><p class="when">5 min | Dec 2026</p><h4>A Life Well Curated: The Beauty of Thoughtful Living</h4></div></a>
-            <a class="mini" href="#"><img src="assets/img/morning-ritual.jpg" alt=""><div class="body"><p class="when">5 min | Nov 2026</p><h4>The Morning Ritual: Finding Luxury in Everyday Moments</h4></div></a>
-            <a class="mini" href="#"><img src="assets/img/escaping.jpg" alt=""><div class="body"><p class="when">10 min | Nov 2026</p><h4>The Art of Escaping: Destinations That Inspire the Soul</h4></div></a>
-            <a class="mini" href="#"><img src="assets/img/design-emotion.jpg" alt=""><div class="body"><p class="when">5 min | Sept 2026</p><h4>Where Design Meets Emotion: Creating Spaces That Feel Like Home</h4></div></a>
+            <a class="mini" href="#"><img src="assets/img/well-curated.jpg" alt=""><div class="body"><p class="when">5 min | Dec 2026</p><h4>A Life Well Curated: The Beauty of Thoughtful Living</h4><p class="by">By Margaux Ellery</p></div></a>
+            <a class="mini" href="#"><img src="assets/img/morning-ritual.jpg" alt=""><div class="body"><p class="when">5 min | Nov 2026</p><h4>The Morning Ritual: Finding Luxury in Everyday Moments</h4><p class="by">By Julien Asher</p></div></a>
+            <a class="mini" href="#"><img src="assets/img/escaping.jpg" alt=""><div class="body"><p class="when">10 min | Nov 2026</p><h4>The Art of Escaping: Destinations That Inspire the Soul</h4><p class="by">By Sienna Vale</p></div></a>
+            <a class="mini" href="#"><img src="assets/img/design-emotion.jpg" alt=""><div class="body"><p class="when">5 min | Sept 2026</p><h4>Where Design Meets Emotion: Creating Spaces That Feel Like Home</h4><p class="by">By Theo Laurent</p></div></a>
           </div>
           <a class="see-more" href="#">See more</a>
         </section>
@@ -463,10 +465,10 @@
         <section>
           <h2 class="section-title">The Edit</h2>
           <div class="rail">
-            <a class="mini" href="#"><img src="assets/img/well-curated.jpg" alt=""><div class="body"><p class="when">5 min | Dec 2026</p><h4>A Life Well Curated: The Beauty of Thoughtful Living</h4></div></a>
-            <a class="mini" href="#"><img src="assets/img/morning-ritual.jpg" alt=""><div class="body"><p class="when">5 min | Nov 2026</p><h4>The Morning Ritual: Finding Luxury in Everyday Moments</h4></div></a>
-            <a class="mini" href="#"><img src="assets/img/escaping.jpg" alt=""><div class="body"><p class="when">10 min | Nov 2026</p><h4>The Art of Escaping: Destinations That Inspire the Soul</h4></div></a>
-            <a class="mini" href="#"><img src="assets/img/design-emotion.jpg" alt=""><div class="body"><p class="when">5 min | Sept 2026</p><h4>Where Design Meets Emotion: Creating Spaces That Feel Like Home</h4></div></a>
+            <a class="mini" href="#"><img src="assets/img/well-curated.jpg" alt=""><div class="body"><p class="when">5 min | Dec 2026</p><h4>A Life Well Curated: The Beauty of Thoughtful Living</h4><p class="by">By Margaux Ellery</p></div></a>
+            <a class="mini" href="#"><img src="assets/img/morning-ritual.jpg" alt=""><div class="body"><p class="when">5 min | Nov 2026</p><h4>The Morning Ritual: Finding Luxury in Everyday Moments</h4><p class="by">By Julien Asher</p></div></a>
+            <a class="mini" href="#"><img src="assets/img/escaping.jpg" alt=""><div class="body"><p class="when">10 min | Nov 2026</p><h4>The Art of Escaping: Destinations That Inspire the Soul</h4><p class="by">By Sienna Vale</p></div></a>
+            <a class="mini" href="#"><img src="assets/img/design-emotion.jpg" alt=""><div class="body"><p class="when">5 min | Sept 2026</p><h4>Where Design Meets Emotion: Creating Spaces That Feel Like Home</h4><p class="by">By Theo Laurent</p></div></a>
           </div>
           <a class="see-more" href="#">See more</a>
         </section>
