@@ -387,6 +387,18 @@
       background: #999;
     }
 
+
+    /* ───────────── Section divider (logo swash + four-point star) ───────────── */
+    .divider {
+      display: block;
+      width: calc(100% - 64px);
+      max-width: 320px;
+      height: auto;
+      margin: 10px auto 0;
+      color: var(--ink);
+      overflow: visible;
+    }
+
     footer {
       padding: 40px 0 46px;
       text-align: center;
@@ -436,6 +448,26 @@
 
       <main class="scroller">
 
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <linearGradient id="swashL" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
+              <stop offset="1" stop-color="currentColor" stop-opacity=".85"/>
+            </linearGradient>
+            <linearGradient id="swashR" x1="1" x2="0" y1="0" y2="0">
+              <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
+              <stop offset="1" stop-color="currentColor" stop-opacity=".85"/>
+            </linearGradient>
+            <symbol id="velour-divider" viewBox="0 0 320 24">
+              <!-- swashes: thin, slightly curved like the logo's flourish -->
+              <path d="M4 15 C 60 17, 110 6, 146 12" fill="none" stroke="url(#swashL)" stroke-width=".9" stroke-linecap="round"/>
+              <path d="M316 9 C 260 7, 210 18, 174 12" fill="none" stroke="url(#swashR)" stroke-width=".9" stroke-linecap="round"/>
+              <!-- four-point star, same shape as the one inside the logo's O -->
+              <path d="M160 2 C161 9 163 11 170 12 C163 13 161 15 160 22 C159 15 157 13 150 12 C157 11 159 9 160 2 Z" fill="currentColor"/>
+            </symbol>
+          </defs>
+        </svg>
+
         <!-- HERO: one stitched video, looping -->
         <header class="hero" id="hero">
           <video src="assets/video/hero.mp4" poster="assets/img/hero-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" aria-hidden="true"></video>
@@ -469,6 +501,8 @@
           </a>
         </section>
 
+        <svg class="divider" viewBox="0 0 320 24" role="separator" aria-hidden="true"><use href="#velour-divider"/></svg>
+
         <!-- LIVING IN STYLE -->
         <section>
           <h2 class="section-title">Living in Style</h2>
@@ -480,6 +514,8 @@
           </div>
           <a class="see-more" href="#">See more</a>
         </section>
+
+        <svg class="divider" viewBox="0 0 320 24" role="separator" aria-hidden="true"><use href="#velour-divider"/></svg>
 
         <!-- THE EDIT -->
         <section>
@@ -493,6 +529,8 @@
           <a class="see-more" href="#">See more</a>
         </section>
 
+        <svg class="divider" viewBox="0 0 320 24" role="separator" aria-hidden="true"><use href="#velour-divider"/></svg>
+
         <!-- NOIR FEATURE -->
         <section class="noir">
           <img src="assets/img/quiet-power.jpg" alt="Portrait of a woman in a wide-brimmed black hat, eyes closed">
@@ -503,6 +541,8 @@
           <p class="body">A wide brim, a bare shoulder, a single shade of black. True elegance lives in what is held back: the confidence to let silhouette, shadow and stillness speak for you. This season, we celebrate restraint as the ultimate luxury.</p>
           <a class="cta" href="#">Read more</a>
         </section>
+
+        <svg class="divider" viewBox="0 0 320 24" role="separator" aria-hidden="true"><use href="#velour-divider"/></svg>
 
         <!-- MEN'S FASHION -->
         <section>
@@ -515,6 +555,8 @@
           </div>
           <a class="see-more" href="#">See more</a>
         </section>
+
+        <svg class="divider" viewBox="0 0 320 24" role="separator" aria-hidden="true"><use href="#velour-divider"/></svg>
 
 
         <footer>
