@@ -718,6 +718,16 @@
       padding: 0 22px;
       margin: 0;
     }
+    #results { padding-top: 54px; }
+    .page-back {
+      display: grid; place-items: center;
+      width: 36px; height: 36px;
+      margin: 0 0 16px 18px;
+      border: 0; padding: 0; border-radius: 50%;
+      background: #ececec; color: var(--ink);
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .page-back svg { width: 18px; height: 18px; display: block; }
     .page-sub {
       font-family: var(--serif-sc);
       font-size: 12px;
@@ -793,6 +803,7 @@
       .article { bottom: calc(64px + env(safe-area-inset-bottom)); }
       .search { bottom: calc(64px + env(safe-area-inset-bottom)); padding-top: calc(env(safe-area-inset-top) + 16px); }
       .page { bottom: calc(64px + env(safe-area-inset-bottom)); padding-top: calc(env(safe-area-inset-top) + 24px); }
+      #results { padding-top: calc(env(safe-area-inset-top) + 12px); }
       .article-top { padding-top: calc(env(safe-area-inset-top) + 12px); }
       .article-toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
     }
@@ -1018,6 +1029,9 @@
 
       <!-- SEARCH RESULTS PAGE -->
       <section class="page" id="results" aria-hidden="true">
+        <button class="page-back" type="button" aria-label="Back to search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>
+        </button>
         <h1>Search Results</h1>
         <p class="page-sub"></p>
         <div class="grid"></div>
@@ -1352,6 +1366,12 @@
       page.querySelector('.article-back').addEventListener('click', () => {
         if (depth > 0) { depth--; history.back(); }
         else { history.replaceState(null, '', location.pathname + location.search); route(); }
+      });
+
+      // Search Results back button: return to the search screen
+      resultsPage.querySelector('.page-back').addEventListener('click', () => {
+        if (depth > 0) { depth--; history.back(); }
+        else { history.replaceState(null, '', '#/search'); route(); }
       });
 
       // Menu bar
