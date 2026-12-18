@@ -324,16 +324,21 @@
       text-align: center;
       color: var(--ink);
     }
-    .noir img {
+    /* framed print: square photo on a white mat, thin outline */
+    .noir .print {
+      width: 86%;
+      max-width: 330px;
+      margin: 0 auto;
+      padding: 6% 9.5% 7%;
+      background: #fff;
+      border: 1px solid #8a8a8a;
+    }
+    .noir .print img {
       display: block;
-      width: 78%;
-      max-width: 300px;
+      width: 100%;
       aspect-ratio: 3 / 4;
       object-fit: cover;
-      margin: 0 auto;
       background: #000;
-      border-radius: 24px;
-      box-shadow: 0 6px 14px rgba(0,0,0,.22);
     }
     .noir .kicker {
       font-family: var(--serif-sc);
@@ -586,7 +591,7 @@
 
         <!-- NOIR FEATURE -->
         <section class="noir">
-          <img src="assets/img/quiet-power.jpg" alt="Portrait of a woman in a wide-brimmed black hat, eyes closed">
+          <figure class="print"><img src="assets/img/quiet-power.jpg" alt="Portrait of a woman in a wide-brimmed black hat, eyes closed"></figure>
           <p class="kicker">The Velour Essay</p>
           <h2>Quiet Power</h2>
           <p class="byline">By Céleste Moreau</p>
