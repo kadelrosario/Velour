@@ -125,10 +125,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0;
-      transition: opacity .9s ease;
     }
-    .hero video.is-active { opacity: 1; }
 
     .hero .logo {
       position: absolute;
@@ -140,25 +137,6 @@
       pointer-events: none;
     }
 
-    .hero-dots {
-      position: absolute;
-      bottom: 18px; left: 50%;
-      transform: translateX(-50%);
-      display: flex; gap: 6px;
-      z-index: 2;
-    }
-    .hero-dots span {
-      width: 22px; height: 2px;
-      background: rgba(255,255,255,.45);
-      overflow: hidden;
-      position: relative;
-    }
-    .hero-dots span i {
-      position: absolute; inset: 0;
-      background: #fff;
-      transform-origin: left;
-      transform: scaleX(0);
-    }
 
     /* ───────────── Sections ───────────── */
     section { padding: 28px 0 8px; }
@@ -344,13 +322,10 @@
 
       <main class="scroller">
 
-        <!-- HERO: three videos play one after another, then loop -->
+        <!-- HERO: one stitched video, looping -->
         <header class="hero" id="hero">
-          <video src="assets/video/hero-1.mp4" muted playsinline preload="auto" class="is-active"></video>
-          <video src="assets/video/hero-2.mp4" muted playsinline preload="metadata"></video>
-          <video src="assets/video/hero-3.mp4" muted playsinline preload="metadata"></video>
+          <video src="assets/video/hero.mp4" poster="assets/img/hero-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
           <img class="logo" src="assets/img/velour-logo.png" alt="Velour">
-          <div class="hero-dots"><span><i></i></span><span><i></i></span><span><i></i></span></div>
         </header>
 
         <!-- THE LATEST -->
@@ -424,43 +399,12 @@
       window.addEventListener('resize', fit);
     })();
 
-    // Play the hero videos in order: 1 → 2 → 3 → back to 1, with a crossfade.
+    // Safety net: some browsers ignore the autoplay attribute until nudged
     (function () {
-      const videos = Array.from(document.querySelectorAll('#hero video'));
-      const bars = Array.from(document.querySelectorAll('.hero-dots i'));
-      let current = 0;
-
-      function play(i) {
-        const v = videos[i];
-        v.currentTime = 0;
-        const p = v.play();
-        if (p && p.catch) p.catch(() => {});
-        // Warm up the next clip so the switch has no gap
-        const next = videos[(i + 1) % videos.length];
-        next.preload = 'auto';
-        next.load();
-      }
-
-      function goTo(i) {
-        const prev = videos[current];
-        prev.classList.remove('is-active');
-        setTimeout(() => { if (prev !== videos[current]) prev.pause(); }, 1000);
-        bars.forEach((b, n) => { if (n !== i) b.style.transform = 'scaleX(0)'; });
-        current = i;
-        videos[current].classList.add('is-active');
-        play(current);
-      }
-
-      videos.forEach((v, i) => {
-        v.addEventListener('ended', () => { if (i === current) goTo((i + 1) % videos.length); });
-        v.addEventListener('timeupdate', () => {
-          if (i === current && v.duration) {
-            bars[i].style.transform = 'scaleX(' + (v.currentTime / v.duration) + ')';
-          }
-        });
-      });
-
-      play(0);
+      const v = document.querySelector('#hero video');
+      const tryPlay = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+      tryPlay();
+      document.addEventListener('pointerdown', tryPlay, { once: true });
     })();
 
     // Rails: touch devices swipe natively; with a mouse, hold and drag.
