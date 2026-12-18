@@ -651,6 +651,8 @@
       color: #fff;
       text-decoration: none;
     }
+    .search-history { margin-top: 30px; }
+    .search-history a { color: #fff; text-decoration: none; }
     .news { text-align: center; }
     .news h2 { text-align: left; margin-top: 54px; margin-bottom: 14px; }
     .news input { height: 40px; padding: 0 16px; }
@@ -718,7 +720,7 @@
       padding: 0 22px;
       margin: 0;
     }
-    #results { padding-top: 54px; }
+    #results, #history { padding-top: 54px; }
     .page-back {
       display: grid; place-items: center;
       width: 36px; height: 36px;
@@ -803,7 +805,7 @@
       .article { bottom: calc(64px + env(safe-area-inset-bottom)); }
       .search { bottom: calc(64px + env(safe-area-inset-bottom)); padding-top: calc(env(safe-area-inset-top) + 16px); }
       .page { bottom: calc(64px + env(safe-area-inset-bottom)); padding-top: calc(env(safe-area-inset-top) + 24px); }
-      #results { padding-top: calc(env(safe-area-inset-top) + 12px); }
+      #results, #history { padding-top: calc(env(safe-area-inset-top) + 12px); }
       .article-top { padding-top: calc(env(safe-area-inset-top) + 12px); }
       .article-toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
     }
@@ -1008,6 +1010,8 @@
         <h2>Categories</h2>
         <ul class="search-cats"></ul>
 
+        <h2 class="search-history"><a href="#/history">History</a></h2>
+
         <form class="news" action="#" novalidate>
           <h2>Newsletter</h2>
           <input type="email" placeholder="Your email" aria-label="Email address" autocomplete="email" required aria-describedby="news-error">
@@ -1034,6 +1038,15 @@
         </button>
         <h1>Search Results</h1>
         <p class="page-sub"></p>
+        <div class="grid"></div>
+      </section>
+
+      <!-- HISTORY PAGE (articles the reader has opened) -->
+      <section class="page" id="history" aria-hidden="true">
+        <button class="page-back" type="button" aria-label="Back to search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>
+        </button>
+        <h1>Your History</h1>
         <div class="grid"></div>
       </section>
 
@@ -1218,8 +1231,15 @@
         return el;
       }
 
+      const history_ = () => { try { return JSON.parse(localStorage.getItem('velour-history') || '[]'); } catch (e) { return []; } };
+      function remember(id) {
+        const ids = [id].concat(history_().filter((x) => x !== id)).slice(0, 60);
+        try { localStorage.setItem('velour-history', JSON.stringify(ids)); } catch (e) {}
+      }
+
       function fill(a) {
         current = a;
+        remember(a.id);
         hero.src = a.image;
         hero.alt = a.title;
         title.textContent = a.title;
@@ -1237,7 +1257,8 @@
       const search = document.getElementById('search');
       const savedPage = document.getElementById('saved');
       const resultsPage = document.getElementById('results');
-      const views = { search: search, saved: savedPage, results: resultsPage };
+      const historyPage = document.getElementById('history');
+      const views = { search: search, saved: savedPage, results: resultsPage, history: historyPage };
       const tabs = [...document.querySelectorAll('.tabbar a')];
       const tab = (name) => tabs.find((t) => t.getAttribute('aria-label') === name);
       function setTab(t) {
@@ -1252,6 +1273,7 @@
         if (m) return { article: byId[m[1]] };
         if (h === '#/search') return { view: 'search' };
         if (h === '#/saved') return { view: 'saved' };
+        if (h === '#/history') return { view: 'history' };
         if (h.indexOf('#/results') === 0) return { view: 'results', params: new URLSearchParams(h.split('?')[1] || '') };
         return { view: 'home' };
       }
@@ -1320,12 +1342,27 @@
         resultsPage.scrollTop = 0;
       }
 
+      function renderHistory() {
+        const grid = historyPage.querySelector('.grid');
+        const ids = history_().filter((id) => byId[id]);
+        historyPage.querySelectorAll('.page-empty').forEach((x) => x.remove());
+        grid.replaceChildren(...ids.map((id) => gridCard(byId[id])));
+        if (!ids.length) {
+          const p = document.createElement('p');
+          p.className = 'page-empty';
+          p.textContent = 'No history yet. Articles you open will appear here.';
+          grid.after(p);
+        }
+        historyPage.scrollTop = 0;
+      }
+
       function route() {
         const r = parse();
         if (!r.article) {
           base = r.view;
           if (base === 'saved') renderSaved();
           if (base === 'results') renderResults(r.params);
+          if (base === 'history') renderHistory();
         }
         Object.keys(views).forEach((k) => {
           const on = k === base;
@@ -1340,15 +1377,15 @@
         } else {
           page.classList.remove('is-open');
           page.setAttribute('aria-hidden', 'true');
-          document.title = { search: 'Search', saved: 'Saved', results: 'Search Results' }[base]
-            ? { search: 'Search', saved: 'Saved', results: 'Search Results' }[base] + ' — Velour'
+          document.title = { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'History' }[base]
+            ? { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'History' }[base] + ' — Velour'
             : 'Velour — Mobile Prototype';
         }
 
         // Black search screen: flip the menu bar to white
         screen.classList.toggle('is-search', base === 'search' && !r.article);
 
-        if (base === 'search' || base === 'results') setTab(tab('Discover'));
+        if (base === 'search' || base === 'results' || base === 'history') setTab(tab('Discover'));
         else if (base === 'saved') setTab(tab('Saved'));
         else if (!tab('Profile').classList.contains('is-active')) setTab(tab('Home'));
 
@@ -1368,11 +1405,11 @@
         else { history.replaceState(null, '', location.pathname + location.search); route(); }
       });
 
-      // Search Results back button: return to the search screen
-      resultsPage.querySelector('.page-back').addEventListener('click', () => {
+      // Search Results / History back button: return to the search screen
+      [resultsPage, historyPage].forEach((pg) => pg.querySelector('.page-back').addEventListener('click', () => {
         if (depth > 0) { depth--; history.back(); }
         else { history.replaceState(null, '', '#/search'); route(); }
-      });
+      }));
 
       // Menu bar
       tabs.forEach((t) => t.addEventListener('click', () => {
