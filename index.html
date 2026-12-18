@@ -962,6 +962,16 @@
           <circle cx="13" cy="13" r="10" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="26 63"/>
         </svg>
       </div>
+      <script>
+        // Loading screen plays once per visit, and only when the visit starts on the homepage.
+        // Reloads, and links that open straight onto another page, skip it.
+        (function () {
+          var seen = false;
+          try { seen = sessionStorage.getItem('velour-splash') === '1'; sessionStorage.setItem('velour-splash', '1'); } catch (e) {}
+          var h = location.hash;
+          if (seen || (h.length > 1 && h !== '#/logout')) document.getElementById('splash').remove();
+        })();
+      </script>
       <div class="statusbar">
         <span>9:41</span>
         <span class="icons">
@@ -1340,7 +1350,7 @@
       });
     });
 
-    // Loading screen (every page load): hold for the logo animation, wait for the page,
+    // Loading screen (first homepage visit only, see the check after the splash markup): hold for the logo animation, wait for the page,
     // then fade out. Never longer than ~4.5s.
     (function () {
       const splash = document.getElementById('splash');
