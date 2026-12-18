@@ -729,6 +729,7 @@
     }
     #results, #history, #category { padding-top: 54px; }
     .page-back {
+      position: sticky; top: 54px; z-index: 3;   /* stays put while the page scrolls */
       display: grid; place-items: center;
       width: 42px; height: 42px;
       margin: 0 0 16px 18px;
@@ -917,6 +918,7 @@
       .search { bottom: calc(64px + env(safe-area-inset-bottom)); padding-top: calc(env(safe-area-inset-top) + 16px); }
       .page { bottom: calc(64px + env(safe-area-inset-bottom)); padding-top: calc(env(safe-area-inset-top) + 24px); }
       #results, #history, #category { padding-top: calc(env(safe-area-inset-top) + 12px); }
+      .page-back { top: calc(env(safe-area-inset-top) + 12px); }
       .article-top { padding-top: calc(env(safe-area-inset-top) + 12px); }
       .article-toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
     }
