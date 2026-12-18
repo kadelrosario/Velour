@@ -589,7 +589,6 @@
       transition: opacity .25s ease, transform .25s ease;
     }
     .article-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
-    .print[data-article] { cursor: pointer; }
 
     /* ───────────── Real phones: drop the frame ───────────── */
     @media (max-width: 500px) {
@@ -724,7 +723,7 @@
 
         <!-- NOIR FEATURE -->
         <section class="noir">
-          <figure class="print" data-article="quiet-power" data-category="Fashion"><img src="assets/img/quiet-power.jpg" alt="Portrait of a woman in a wide-brimmed black hat, eyes closed"></figure>
+          <figure class="print"><img src="assets/img/quiet-power.jpg" alt="Portrait of a woman in a wide-brimmed black hat, eyes closed"></figure>
           <p class="kicker">The Velour Essay</p>
           <h2>Quiet Power</h2>
           <p class="byline">By Céleste Moreau</p>
@@ -765,7 +764,7 @@
 
         <!-- SMALL HABITS (same layout as Quiet Power) -->
         <section class="noir">
-          <figure class="print" data-article="why-small-habits-stick" data-category="Wellness"><img src="assets/img/small-habits.jpg" alt="A pink mug tipped over, spilled milk spelling out Doing My Best in cereal letters" style="object-position: 50% 60%"></figure>
+          <figure class="print"><img src="assets/img/small-habits.jpg" alt="A pink mug tipped over, spilled milk spelling out Doing My Best in cereal letters" style="object-position: 50% 60%"></figure>
           <p class="kicker">Why Small Habits Stick</p>
           <h2>Why Most Habits Fail Early</h2>
           <p class="byline">By Naomi Sterling</p>
@@ -1025,10 +1024,6 @@
         if (depth > 0) { depth--; history.back(); }
         else { history.replaceState(null, '', location.pathname + location.search); route(); }
       });
-
-      // The essay photos open their article too
-      document.querySelectorAll('.print[data-article]').forEach((f) =>
-        f.addEventListener('click', () => { location.hash = '#/article/' + f.dataset.article; }));
 
       // Tapping Home in the menu bar closes the article
       const homeTab = document.querySelector('.tabbar a[aria-label="Home"]');
