@@ -727,7 +727,7 @@
       padding: 0 22px;
       margin: 0;
     }
-    #results, #history, #category, #register { padding-top: 0; }
+    #results, #history, #category, #register, #account { padding-top: 0; }
     /* White top bar that stays put while the page scrolls (like the article page) */
     .page-top {
       position: sticky; top: 0; z-index: 3;
@@ -876,6 +876,92 @@
       line-height: 1.5;
     }
 
+    /* ───────────── My Account (Profile tab when logged in) ───────────── */
+    #account { background: #000; color: #fff; padding-top: 0; }
+    #account .page-top { background: #000; }
+    #account .page-back { background: #d9d9d9; }
+    #account h1 { padding: 0 22px; }
+    .acct-list { margin: 18px 0 0; padding: 0 30px; }
+    .acct-list dt {
+      font-family: var(--serif-sc);
+      font-size: 13px;
+      margin: 16px 0 0;
+    }
+    .acct-list dd {
+      margin: 8px 0 0 30px;
+      font-family: var(--serif-sc);
+      font-size: 17px;
+      letter-spacing: .03em;
+      overflow-wrap: anywhere;
+    }
+    .acct-list dd.acct-email { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .acct-btn {
+      display: block;
+      margin: 22px auto 0;
+      min-width: 70px; height: 24px; padding: 0 14px;
+      border: 0; border-radius: 6px;
+      background: #fff; color: #000;
+      font-family: var(--serif-sc); font-size: 13px;
+      cursor: pointer;
+    }
+    .acct-form { padding: 6px 30px 0; }
+    .acct-form[hidden], .acct-view[hidden] { display: none; }
+    .acct-form label {
+      display: block;
+      font-family: var(--serif-sc);
+      font-size: 13px;
+      margin: 16px 0 6px;
+    }
+    .acct-form input {
+      display: block;
+      width: calc(100% - 22px);
+      margin-left: 22px;
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid #fff; border-radius: 0;
+      background: #fff; color: #000;
+      font-family: var(--serif); font-size: 16px;
+      outline: none; -webkit-appearance: none;
+    }
+    .acct-form input::placeholder { color: #a8a39d; font-family: var(--serif-sc); font-size: 13px; }
+    .acct-form input:focus { box-shadow: inset 0 0 0 1px #000; }
+    .acct-form input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #ff8a80; }
+    #account .login-error { color: #ff8a80; margin-left: 22px; }
+    .acct-hint { margin: 14px 0 0; font-family: var(--serif); font-size: 12px; line-height: 1.45; color: #bdb8b2; text-align: center; }
+
+    .acct-h2 {
+      font-family: var(--serif-sc); font-weight: 400;
+      font-size: 27px; line-height: 1.15;
+      margin: 44px 0 0; padding: 0 22px;
+    }
+    .plan {
+      margin: 22px 14px 0;
+      padding: 16px 16px 20px;
+      border-radius: 20px;
+      background: #fff; color: #000;
+    }
+    .plan-tag {
+      display: inline-block;
+      padding: 2px 6px; border-radius: 4px;
+      font-family: var(--serif-sc); font-size: 9px; letter-spacing: .03em;
+      background: #e3e3e3; color: #555;
+    }
+    .plan-tag.blue { background: #dcecff; color: #2f74c9; }
+    .plan-tag.purple { background: #ece0ff; color: #8650cf; }
+    .plan-tier { margin: 3px 0 0; font-family: var(--serif-sc); font-size: 11px; }
+    .plan-price { margin: 10px 0 0 6px; font-family: var(--serif-sc); font-size: 21px; font-weight: 400; }
+    .plan-desc { margin: 10px 0 0; font-family: var(--serif-sc); font-size: 11px; line-height: 1.4; }
+    .plan ul { margin: 2px 0 0; padding: 0 0 0 20px; font-family: var(--serif-sc); font-size: 10.5px; line-height: 1.5; }
+    .plan-btn {
+      display: block;
+      width: 76%; height: 32px;
+      margin: 18px auto 0;
+      border: 0; border-radius: 8px;
+      background: #000; color: #fff;
+      font-family: var(--serif-sc); font-size: 13px; letter-spacing: .03em;
+      cursor: pointer;
+    }
+
     /* Logged-out screen for Saved and History */
     .gate { padding: 110px 30px 0; text-align: center; }
     .gate p {
@@ -942,7 +1028,7 @@
       .article { bottom: calc(64px + env(safe-area-inset-bottom)); }
       .search { bottom: calc(64px + env(safe-area-inset-bottom)); padding-top: calc(env(safe-area-inset-top) + 16px); }
       .page { bottom: calc(64px + env(safe-area-inset-bottom)); padding-top: calc(env(safe-area-inset-top) + 24px); }
-      #results, #history, #category, #register { padding-top: 0; }
+      #results, #history, #category, #register, #account { padding-top: 0; }
       #registered { padding-top: calc(env(safe-area-inset-top) + 70px); }
       .page-top { padding-top: calc(env(safe-area-inset-top) + 6px); }
       .article-top { padding-top: calc(env(safe-area-inset-top) + 12px); }
@@ -1296,6 +1382,74 @@
         <p>Thank you for registering! We’ve sent a verification link to your email address. Please check your inbox and click the verification link to activate your account. Don’t forget to check your spam folder if you can’t find it.</p>
       </section>
 
+      <!-- MY ACCOUNT (Profile tab when logged in) -->
+      <section class="page" id="account" aria-hidden="true">
+        <div class="page-top">
+          <button class="page-back" type="button" aria-label="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>
+          </button>
+        </div>
+        <h1>My Account</h1>
+        <div class="acct-view">
+          <dl class="acct-list">
+            <dt>First Name</dt><dd data-f="first"></dd>
+            <dt>Last Name</dt><dd data-f="last"></dd>
+            <dt>Birthdate</dt><dd data-f="birth"></dd>
+            <dt>Email address</dt><dd data-f="email" class="acct-email"></dd>
+            <dt>Password</dt><dd>***********</dd>
+          </dl>
+          <button class="acct-btn acct-edit" type="button">Edit</button>
+        </div>
+        <form class="acct-form" action="#" novalidate hidden>
+          <label for="acct-first">First Name</label>
+          <input id="acct-first" type="text" autocomplete="given-name" aria-describedby="acct-first-error">
+          <p class="login-error" id="acct-first-error" role="alert"></p>
+          <label for="acct-last">Last Name</label>
+          <input id="acct-last" type="text" autocomplete="family-name" aria-describedby="acct-last-error">
+          <p class="login-error" id="acct-last-error" role="alert"></p>
+          <label for="acct-birth">Birthdate</label>
+          <input id="acct-birth" type="text" autocomplete="bday" aria-describedby="acct-birth-error" inputmode="numeric" maxlength="10">
+          <p class="login-error" id="acct-birth-error" role="alert"></p>
+          <label for="acct-email">Email address</label>
+          <input id="acct-email" type="email" autocomplete="email" aria-describedby="acct-email-error">
+          <p class="login-error" id="acct-email-error" role="alert"></p>
+          <label for="acct-pass">Password</label>
+          <input id="acct-pass" type="password" autocomplete="new-password" aria-describedby="acct-pass-error">
+          <p class="login-error" id="acct-pass-error" role="alert"></p>
+          <label for="acct-pass2">Verify Password</label>
+          <input id="acct-pass2" type="password" autocomplete="new-password" aria-describedby="acct-pass2-error">
+          <p class="login-error" id="acct-pass2-error" role="alert"></p>
+          <p class="acct-hint">Only the fields you fill in will be changed.</p>
+          <button class="acct-btn" type="submit">Save</button>
+        </form>
+
+        <h2 class="acct-h2">My Subscription</h2>
+        <article class="plan">
+          <span class="plan-tag ">01 – Basic</span>
+          <p class="plan-tier">Reader</p>
+          <h3 class="plan-price">Free</h3>
+          <p class="plan-desc">Discover the latest stories across beauty, lifestyle, and culture. Enjoy limited article access and stay updated with the latest trends.</p>
+          <ul><li>Access to selected articles</li><li>Browse all magazine categories</li><li>Weekly editorial highlights</li><li>Save favorite articles</li></ul>
+          <button class="plan-btn" type="button">Start your trial</button>
+        </article>
+        <article class="plan">
+          <span class="plan-tag blue">02 – Basic</span>
+          <p class="plan-tier">Insider</p>
+          <h3 class="plan-price">$5.99/month</h3>
+          <p class="plan-desc">Get closer to the stories that matter. Enjoy unlimited reading, exclusive features, and curated content made for curious minds.</p>
+          <ul><li>Unlimited article access</li><li>Exclusive editorial content</li><li>Ad-free reading experience</li><li>Save and bookmark articles</li><li>Early access to selected features</li></ul>
+          <button class="plan-btn" type="button">Subscribe now</button>
+        </article>
+        <article class="plan">
+          <span class="plan-tag purple">03 – Basic</span>
+          <p class="plan-tier">The Collector</p>
+          <h3 class="plan-price">$59.99/month</h3>
+          <p class="plan-desc">The ultimate VELOUR experience. Enjoy everything the magazine has to offer, with premium access and exclusive content throughout the year.</p>
+          <ul><li>Everything in Insider</li><li>Exclusive interviews and special editions</li><li>Premium digital magazine issues</li><li>Download articles for offline reading</li><li>Personalized reading recommendations</li><li>Priority access to exclusive releases</li></ul>
+          <button class="plan-btn" type="button">Subscribe now</button>
+        </article>
+      </section>
+
       <!-- CATEGORY PAGE ("See more": every card in one category) -->
       <section class="page" id="category" aria-hidden="true">
         <div class="page-top">
@@ -1531,7 +1685,8 @@
       const loginPage = document.getElementById('login');
       const registerPage = document.getElementById('register');
       const registeredPage = document.getElementById('registered');
-      const views = { search: search, saved: savedPage, results: resultsPage, history: historyPage, category: categoryPage, login: loginPage, register: registerPage, registered: registeredPage };
+      const accountPage = document.getElementById('account');
+      const views = { search: search, saved: savedPage, results: resultsPage, history: historyPage, category: categoryPage, login: loginPage, register: registerPage, registered: registeredPage, account: accountPage };
       const tabs = [...document.querySelectorAll('.tabbar a')];
       const tab = (name) => tabs.find((t) => t.getAttribute('aria-label') === name);
       function setTab(t) {
@@ -1549,6 +1704,7 @@
         if (h === '#/history') return { view: 'history' };
         if (h === '#/register') return { view: 'register' };
         if (h === '#/registered') return { view: 'registered' };
+        if (h === '#/account') return { view: 'account' };
         if (h.indexOf('#/login') === 0) return { view: 'login', params: new URLSearchParams(h.split('?')[1] || '') };
         const c = h.match(/^#\/category\/(.+)$/);
         if (c) return { view: 'category', cat: decodeURIComponent(c[1]) };
@@ -1674,8 +1830,11 @@
           history.replaceState(null, '', location.pathname + location.search);
           flash('Logged out');
         }
-        const r = parse();
+        let r = parse();
+        // My Account needs a logged-in reader
+        if (r.view === 'account' && !loggedIn()) { history.replaceState(null, '', '#/login'); r = parse(); }
         if (!r.article) {
+          if (r.view === 'account') renderAccount();
           base = r.view;
           if (base === 'saved') renderSaved();
           if (base === 'results') renderResults(r.params);
@@ -1702,17 +1861,17 @@
         } else {
           page.classList.remove('is-open');
           page.setAttribute('aria-hidden', 'true');
-          document.title = { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'Recently Read', login: 'Login', register: 'Sign up', registered: 'Registration successful', category: categoryPage.querySelector('h1').textContent }[base]
-            ? { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'Recently Read', login: 'Login', register: 'Sign up', registered: 'Registration successful', category: categoryPage.querySelector('h1').textContent }[base] + ' — Velour'
+          document.title = { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'Recently Read', login: 'Login', register: 'Sign up', registered: 'Registration successful', account: 'My Account', category: categoryPage.querySelector('h1').textContent }[base]
+            ? { search: 'Search', saved: 'Saved', results: 'Search Results', history: 'Recently Read', login: 'Login', register: 'Sign up', registered: 'Registration successful', account: 'My Account', category: categoryPage.querySelector('h1').textContent }[base] + ' — Velour'
             : 'Velour — Mobile Prototype';
         }
 
         // Black search screen: flip the menu bar to white
-        screen.classList.toggle('is-search', (base === 'search' || base === 'registered') && !r.article);
+        screen.classList.toggle('is-search', (base === 'search' || base === 'registered' || base === 'account') && !r.article);
 
         if (base === 'search' || base === 'results' || base === 'history') setTab(tab('Discover'));
         else if (base === 'saved') setTab(tab('Saved'));
-        else if (base === 'login' || base === 'register' || base === 'registered') setTab(tab('Profile'));
+        else if (base === 'login' || base === 'register' || base === 'registered' || base === 'account') setTab(tab('Profile'));
         else if (!tab('Profile').classList.contains('is-active')) setTab(tab('Home'));
 
         if (base === 'home' && !r.article) depth = 0;
@@ -1749,9 +1908,11 @@
       function finishLogin() {
         setLoggedIn(true);
         flash('Logged in');
+        const em = lEmail.value.trim();
+        if (em) saveProfile({ email: em });
         loginForm.reset();
-        const dest = (loginNext === 'saved' || loginNext === 'history') ? '#/' + loginNext : '';
-        history.replaceState(null, '', dest || (location.pathname + location.search));
+        const dest = (loginNext === 'saved' || loginNext === 'history') ? '#/' + loginNext : '#/account';
+        history.replaceState(null, '', dest);
         route();
       }
       const loginForm = loginPage.querySelector('.login-form');
@@ -1825,18 +1986,97 @@
           if (msg && !first) first = el === 'birth' ? birth.find((i) => !i.value) || birth[0] : el;
         });
         if (first) return first.focus();
+        const pad = (v) => ('0' + v).slice(-2);
+        saveProfile({
+          first: rf('first').value.trim(), last: rf('last').value.trim(),
+          birth: pad(birth[0].value) + '/' + pad(birth[1].value) + '/' + birth[2].value,
+          email: rf('email').value.trim()
+        });
         regForm.reset();
         history.replaceState(null, '', '#/registered');
         route();
       });
       // Google / Facebook on the sign up page are visual only too
 
+      // My Account (prototype): name, birthdate and email are kept on this device only.
+      // The password is never stored; the subscription buttons are visual only for now.
+      const PROFILE_DEFAULT = { first: 'John', last: 'Doe', birth: '10/22/1990', email: 'johndoe@yahoo.com' };
+      function profile() {
+        try { return Object.assign({}, PROFILE_DEFAULT, JSON.parse(localStorage.getItem('velour-profile') || '{}')); }
+        catch (e) { return Object.assign({}, PROFILE_DEFAULT); }
+      }
+      function saveProfile(changes) {
+        const p = profile(); delete p.password;
+        Object.keys(changes).forEach((k) => { if (k !== 'password' && changes[k]) p[k] = changes[k]; });
+        try { localStorage.setItem('velour-profile', JSON.stringify(p)); } catch (e) {}
+      }
+      const acctView = accountPage.querySelector('.acct-view');
+      const acctForm = accountPage.querySelector('.acct-form');
+      const af = (id) => acctForm.querySelector('#acct-' + id);
+      function renderAccount() {
+        const p = profile();
+        accountPage.querySelectorAll('.acct-list dd[data-f]').forEach((dd) => { dd.textContent = p[dd.dataset.f]; });
+        acctForm.hidden = true; acctView.hidden = false;
+        accountPage.scrollTop = 0;
+      }
+      accountPage.querySelector('.acct-edit').addEventListener('click', () => {
+        const p = profile();
+        acctForm.reset();
+        acctForm.querySelectorAll('input').forEach((i) => fieldError(i, ''));
+        ['first', 'last', 'birth', 'email'].forEach((k) => { af(k).placeholder = p[k]; });
+        acctView.hidden = true; acctForm.hidden = false;
+        accountPage.scrollTop = 0;
+      });
+      accountPage.querySelector('.page-back').addEventListener('click', () => {
+        if (!acctForm.hidden) return renderAccount();          // leave edit mode without saving
+        if (depth > 0) { depth--; history.back(); }
+        else { history.replaceState(null, '', location.pathname + location.search); route(); }
+      });
+      // Birthdate: digits only, slashes added as you type (MM/DD/YYYY)
+      af('birth').addEventListener('input', () => {
+        const d = af('birth').value.replace(/\D/g, '').slice(0, 8);
+        af('birth').value = d.length > 4 ? d.slice(0, 2) + '/' + d.slice(2, 4) + '/' + d.slice(4)
+          : d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
+      });
+      acctForm.querySelectorAll('input').forEach((i) => i.addEventListener('input', () => fieldError(i, '')));
+      acctForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const v = (k) => af(k).value.trim();
+        const pass = af('pass').value, pass2 = af('pass2').value;
+        const birthBad = () => {
+          const m = v('birth').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+          if (!m) return true;
+          const dt = new Date(+m[3], +m[1] - 1, +m[2]);
+          return dt.getMonth() !== +m[1] - 1 || dt.getDate() !== +m[2] || +m[3] < 1900 || dt > new Date();
+        };
+        // Empty fields are skipped: only what the reader typed is checked and changed
+        const checks = [
+          ['birth', v('birth') && birthBad() ? 'Please enter a valid birthdate (MM/DD/YYYY).' : ''],
+          ['email', v('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')) ? 'Please enter a valid email address.' : ''],
+          ['pass', !pass && pass2 ? 'Please enter your new password.'
+            : pass && pass.length < 8 ? 'Password must be at least 8 characters.' : ''],
+          ['pass2', pass && !pass2 ? 'Please verify your new password.'
+            : pass && pass2 && pass !== pass2 ? 'Passwords do not match.' : ''],
+        ];
+        let first = null;
+        checks.forEach(([k, msg]) => { fieldError(af(k), msg); if (msg && !first) first = af(k); });
+        if (first) return first.focus();
+        const changes = {};
+        ['first', 'last', 'birth', 'email'].forEach((k) => { if (v(k)) changes[k] = v(k); });
+        const passChanged = !!pass;
+        if (!Object.keys(changes).length && !passChanged) { flash('No changes made'); return renderAccount(); }
+        saveProfile(changes);
+        acctForm.reset();
+        flash(passChanged && !Object.keys(changes).length ? 'Password updated' : 'Account updated');
+        renderAccount();
+      });
+
       // Menu bar
       tabs.forEach((t) => t.addEventListener('click', () => {
         const name = t.getAttribute('aria-label');
         if (name === 'Discover') return go('#/search');
         if (name === 'Saved') return go('#/saved');
-        if (name === 'Profile' && !loggedIn()) return go('#/login');
+        if (name === 'Profile') return go(loggedIn() ? '#/account' : '#/login');
         if (location.hash.length > 1) goHome();     // Home (and Profile once logged in) show the home feed
       }));
 
