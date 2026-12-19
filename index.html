@@ -906,6 +906,9 @@
       cursor: pointer;
     }
     .acct-form { padding: 6px 30px 0; }
+    .acct-actions { display: flex; justify-content: center; gap: 14px; margin-top: 22px; }
+    .acct-actions .acct-btn { margin: 0; }
+    .acct-btn.acct-cancel { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px #fff; }
     .acct-form[hidden], .acct-view[hidden] { display: none; }
     .acct-form label {
       display: block;
@@ -915,9 +918,10 @@
     }
     .acct-form input {
       display: block;
-      width: calc(100% - 22px);
-      margin-left: 22px;
-      height: 34px;
+      width: 100%;
+      margin: 0;
+      height: 36px;
+      box-sizing: border-box;
       padding: 0 10px;
       border: 1px solid #fff; border-radius: 0;
       background: #fff; color: #000;
@@ -927,7 +931,11 @@
     .acct-form input::placeholder { color: #a8a39d; font-family: var(--serif-sc); font-size: 13px; }
     .acct-form input:focus { box-shadow: inset 0 0 0 1px #000; }
     .acct-form input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #ff8a80; }
-    #account .login-error { color: #ff8a80; margin-left: 22px; }
+    #account .login-error { color: #ff8a80; }
+    /* Soft fade + slide when switching between the account details and the edit form */
+    .acct-enter { animation: acct-in .32s cubic-bezier(.22,.8,.24,1); }
+    @keyframes acct-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .acct-enter { animation: none; } }
     .acct-hint { margin: 14px 0 0; font-family: var(--serif); font-size: 12px; line-height: 1.45; color: #bdb8b2; text-align: center; }
 
     .acct-h2 {
@@ -1422,7 +1430,10 @@
           <input id="acct-pass2" type="password" autocomplete="new-password" aria-describedby="acct-pass2-error">
           <p class="login-error" id="acct-pass2-error" role="alert"></p>
           <p class="acct-hint">Only the fields you fill in will be changed.</p>
-          <button class="acct-btn" type="submit">Save</button>
+          <div class="acct-actions">
+            <button class="acct-btn acct-cancel" type="button">Cancel</button>
+            <button class="acct-btn" type="submit">Save</button>
+          </div>
         </form>
 
         <h2 class="acct-h2">My Subscription</h2>
@@ -2015,9 +2026,13 @@
       const acctView = accountPage.querySelector('.acct-view');
       const acctForm = accountPage.querySelector('.acct-form');
       const af = (id) => acctForm.querySelector('#acct-' + id);
+      function acctShow(el) {
+        el.classList.remove('acct-enter'); void el.offsetWidth; el.classList.add('acct-enter');
+      }
       function renderAccount() {
         const p = profile();
         accountPage.querySelectorAll('.acct-list dd[data-f]').forEach((dd) => { dd.textContent = p[dd.dataset.f]; });
+        if (!acctForm.hidden) acctShow(acctView);
         acctForm.hidden = true; acctView.hidden = false;
         accountPage.scrollTop = 0;
       }
@@ -2027,7 +2042,12 @@
         acctForm.querySelectorAll('input').forEach((i) => fieldError(i, ''));
         ['first', 'last', 'birth', 'email'].forEach((k) => { af(k).placeholder = p[k]; });
         acctView.hidden = true; acctForm.hidden = false;
+        acctShow(acctForm);
         accountPage.scrollTop = 0;
+      });
+      accountPage.querySelector('.acct-cancel').addEventListener('click', () => {
+        acctForm.reset();          // discard anything typed; nothing is saved
+        renderAccount();
       });
       accountPage.querySelector('.page-back').addEventListener('click', () => {
         if (!acctForm.hidden) return renderAccount();          // leave edit mode without saving
