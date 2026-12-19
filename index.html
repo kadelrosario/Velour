@@ -1905,7 +1905,7 @@
         if (base === 'search' || base === 'results' || base === 'history') setTab(tab('Discover'));
         else if (base === 'saved') setTab(tab('Saved'));
         else if (base === 'login' || base === 'register' || base === 'registered' || base === 'account') setTab(tab('Profile'));
-        else if (!tab('Profile').classList.contains('is-active')) setTab(tab('Home'));
+        else if (!r.article) setTab(tab('Home'));        // home feed and "See more" pages
 
         if (base === 'home' && !r.article) depth = 0;
       }
