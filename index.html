@@ -825,6 +825,18 @@
       letter-spacing: .04em;
       cursor: pointer;
     }
+    .demo-hint {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      width: 100%;
+      margin: 20px 0 0; padding: 12px 10px;
+      border: 1px dashed #8c8780; border-radius: 0;
+      background: transparent; color: var(--ink);
+      font-family: var(--serif); font-size: 13px; line-height: 1.4;
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .demo-hint b { font-weight: 500; }
+    .demo-title { font-family: var(--serif-sc); font-size: 13px; letter-spacing: .06em; }
+    .demo-tap { font-size: 11px; color: #6f6a64; }
     .login-register {
       margin: 26px 0 0;
       padding: 0 48px;
@@ -1328,6 +1340,12 @@
           <input id="login-password" type="password" autocomplete="current-password" aria-describedby="login-password-error">
           <p class="login-error" id="login-password-error" role="alert"></p>
           <button class="login-submit" type="submit">Login</button>
+          <button class="demo-hint" type="button" aria-label="Fill in the demo account">
+            <span class="demo-title">Demo account</span>
+            <span>Email: <b>demo@velour.test</b></span>
+            <span>Password: <b>velour2026</b></span>
+            <span class="demo-tap">Tap to fill in</span>
+          </button>
         </form>
         <p class="login-register">Don’t have an account yet?<br><a href="#" class="login-register-link">Register here</a> to get started and enjoy access to all our features.</p>
         <p class="login-or">or</p>
@@ -1928,6 +1946,8 @@
         history.replaceState(null, '', dest);
         route();
       }
+      // Mock account for trying the prototype (public on purpose: it is a demo)
+      const DEMO = { email: 'demo@velour.test', password: 'velour2026' };
       const loginForm = loginPage.querySelector('.login-form');
       const lEmail = loginForm.querySelector('#login-email');
       const lPass = loginForm.querySelector('#login-password');
@@ -1936,6 +1956,10 @@
         input.setAttribute('aria-invalid', msg ? 'true' : 'false');
       }
       [lEmail, lPass].forEach((i) => i.addEventListener('input', () => fieldError(i, '')));
+      loginPage.querySelector('.demo-hint').addEventListener('click', () => {
+        lEmail.value = DEMO.email; lPass.value = DEMO.password;
+        fieldError(lEmail, ''); fieldError(lPass, '');
+      });
       loginForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const v = lEmail.value.trim();
@@ -1945,6 +1969,10 @@
         fieldError(lEmail, eMsg); fieldError(lPass, pMsg);
         if (eMsg) return lEmail.focus();
         if (pMsg) return lPass.focus();
+        if (v.toLowerCase() !== DEMO.email || lPass.value !== DEMO.password) {
+          fieldError(lPass, 'Incorrect email or password. Use the demo account below.');
+          return lPass.focus();
+        }
         finishLogin();
       });
       // Google / Facebook buttons are visual only for now: tapping them does nothing
@@ -2013,7 +2041,7 @@
 
       // My Account (prototype): name, birthdate and email are kept on this device only.
       // The password is never stored; the subscription buttons are visual only for now.
-      const PROFILE_DEFAULT = { first: 'John', last: 'Doe', birth: '10/22/1990', email: 'johndoe@yahoo.com' };
+      const PROFILE_DEFAULT = { first: 'John', last: 'Doe', birth: '10/22/1990', email: 'demo@velour.test' };
       function profile() {
         try { return Object.assign({}, PROFILE_DEFAULT, JSON.parse(localStorage.getItem('velour-profile') || '{}')); }
         catch (e) { return Object.assign({}, PROFILE_DEFAULT); }
