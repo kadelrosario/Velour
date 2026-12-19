@@ -921,6 +921,7 @@
     .acct-actions { display: flex; justify-content: center; gap: 14px; margin-top: 22px; }
     .acct-actions .acct-btn { margin: 0; }
     .acct-btn.acct-cancel { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px #fff; }
+    .acct-btn.acct-logout { margin: 34px auto 8px; }
     .acct-form[hidden], .acct-view[hidden] { display: none; }
     .acct-form label {
       display: block;
@@ -1479,6 +1480,7 @@
           <ul><li>Everything in Insider</li><li>Exclusive interviews and special editions</li><li>Premium digital magazine issues</li><li>Download articles for offline reading</li><li>Personalized reading recommendations</li><li>Priority access to exclusive releases</li></ul>
           <button class="plan-btn" type="button">Subscribe now</button>
         </article>
+        <button class="acct-btn acct-cancel acct-logout" type="button">Logout</button>
       </section>
 
       <!-- CATEGORY PAGE ("See more": every card in one category) -->
@@ -2073,7 +2075,13 @@
         acctShow(acctForm);
         accountPage.scrollTop = 0;
       });
-      accountPage.querySelector('.acct-cancel').addEventListener('click', () => {
+      accountPage.querySelector('.acct-logout').addEventListener('click', () => {
+        setLoggedIn(false);
+        flash('Logged out');
+        history.replaceState(null, '', '#/login');   // back to the Login page
+        route();
+      });
+      accountPage.querySelector('.acct-form .acct-cancel').addEventListener('click', () => {
         acctForm.reset();          // discard anything typed; nothing is saved
         renderAccount();
       });
